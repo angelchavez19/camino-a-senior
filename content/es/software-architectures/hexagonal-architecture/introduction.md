@@ -2,6 +2,11 @@
 title: Introducción a la Arquitectura Hexagonal
 date: Oct 09, 2025
 locale: es
+category: software-architectures
+subcategory: hexagonal-architecture
+order: 1
+difficulty: intermediate
+tags: [architecture, hexagonal, ports-and-adapters]
 image: https://res.cloudinary.com/dyb6gvqzx/image/upload/v1760069756/Arquitectura_Hexagonal_fdz4vx.png
 description: La arquitectura hexagonal permite aislar la lógica de negocio de las dependencias externas.
 ---

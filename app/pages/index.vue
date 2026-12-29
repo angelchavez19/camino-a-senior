@@ -4,10 +4,6 @@ import type { ButtonProps } from "#ui/types";
 const { locale, t } = useI18n();
 const localePath = useLocalePath();
 
-const stripLocale = (path: string): string => {
-  return path.replace(/^\/[a-z]{2}(?:-[A-Z]{2})?\//, "/");
-};
-
 const { data: latestPosts } = await useAsyncData(
   () => `home-posts-${locale.value}`,
   () => getAllInfoPosts(locale.value),
@@ -76,7 +72,7 @@ const links = computed<ButtonProps[]>(() => {
           :title="post.title"
           :description="post.description"
           :date="formatDate(post.date, locale)"
-          :to="$localePath(`/articles${stripLocale(post.path)}`)"
+          :to="$localePath(`/articles${stripLocaleFromPath(post.path)}`)"
           :image="post.image"
           orientation="vertical"
           class="flex-1 w-full"

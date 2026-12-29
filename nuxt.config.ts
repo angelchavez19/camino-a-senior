@@ -10,6 +10,35 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "@nuxtjs/i18n",
   ],
+  content: {
+    build: {
+      markdown: {
+        highlight: {
+          theme: {
+            default: "github-dark",
+            dark: "github-dark",
+            light: "github-light",
+          },
+          langs: [
+            "ts",
+            "tsx",
+            "js",
+            "python",
+            "go",
+            "java",
+            "bash",
+            "json",
+            "yaml",
+            "sql",
+            "md",
+            "vue",
+            "html",
+            "css",
+          ],
+        },
+      },
+    },
+  },
   colorMode: {
     preference: "dark",
     fallback: "dark",

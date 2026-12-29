@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Camino a Senior — Blog de Ingeniería por Angel Chávez",
-    "description": "Guías técnicas, notas de arquitectura de software y consejos prácticos para desarrolladores creciendo hacia nivel senior."
+    "description": "Guías técnicas desde cero, patrones de diseño, arquitectura de software y consejos prácticos para crecer hacia nivel senior."
   },
   "navigation": {
     "articles": "Artículos",
@@ -19,11 +19,52 @@
       }
     }
   },
+  "topics": {
+    "pageDescription": "Explora todos los artículos organizados por tema y orden de aprendizaje.",
+    "articlesCount": "artículos",
+    "categories": {
+      "design-patterns": {
+        "title": "Patrones de Diseño",
+        "description": "Los patrones fundamentales de diseño de software explicados desde problemas reales, con ejemplos idiomáticos en TypeScript, Python, Go y Java."
+      },
+      "software-architectures": {
+        "title": "Arquitectura de Software",
+        "description": "Estilos arquitectónicos y criterios reales para estructurar sistemas backend y full-stack mantenibles."
+      }
+    },
+    "subcategories": {
+      "foundations": "Fundamentos",
+      "creational": "Patrones Creacionales",
+      "structural": "Patrones Estructurales",
+      "behavioral": "Patrones de Comportamiento",
+      "synthesis": "Guía de Decisión",
+      "hexagonal-architecture": "Arquitectura Hexagonal"
+    },
+    "difficulty": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado"
+    }
+  },
+  "readingLists": {
+    "pageDescription": "Rutas estructuradas paso a paso para pasar desde los fundamentos hasta criterio de ingeniería senior.",
+    "track1": {
+      "badge": "Ruta 01 · Fundamentos",
+      "title": "Patrones de Diseño desde Cero",
+      "description": "Empieza aquí antes de pasar a SOLID, Arquitectura Hexagonal o DDD. Aprende patrones creacionales, estructurales y de comportamiento en orden.",
+      "upcoming": "Próximamente en esta ruta: Patrones Estructurales (7) → Patrones de Comportamiento (11) → Guía de Decisión."
+    },
+    "track2": {
+      "badge": "Ruta 02 · Arquitectura",
+      "title": "Fundamentos de Arquitectura de Software",
+      "description": "Aplica los patrones de diseño y límites limpios a sistemas reales en producción."
+    }
+  },
   "pages": {
     "index": {
       "hero": {
-        "headline": "por Angel Chávez · Notas de Ingeniería",
-        "description": "Guías, notas de arquitectura de software y consejos prácticos para subir tu nivel como developer (sin relleno aburrido)."
+        "headline": "por Angel Chávez · De Cero a Senior",
+        "description": "Guías ordenadas de ingeniería, patrones de diseño y arquitectura con ejemplos reales en varios lenguajes (sin relleno)."
       },
       "latest": {
         "title": "Últimos artículos",
@@ -31,7 +72,10 @@
       }
     },
     "articles": {
-      "description": "Guías prácticas, arquitectura de software y aprendizajes de proyectos reales."
+      "description": "Guías detalladas de patrones de diseño, arquitectura y buenas prácticas.",
+      "all": "Todos",
+      "previous": "Anterior",
+      "next": "Siguiente"
     },
     "coming-soon": {
       "badge": "En construcción",

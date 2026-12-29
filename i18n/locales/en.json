@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Camino a Senior — Developer Blog by Angel Chávez",
-    "description": "Engineering guides, software architecture notes, and practical tips for developers growing toward senior level."
+    "description": "Engineering guides, design patterns, software architecture notes, and practical tips for developers growing from zero to senior."
   },
   "navigation": {
     "articles": "Articles",
@@ -19,11 +19,52 @@
       }
     }
   },
+  "topics": {
+    "pageDescription": "Explore articles organized cleanly by engineering topic and progression order.",
+    "articlesCount": "articles",
+    "categories": {
+      "design-patterns": {
+        "title": "Design Patterns",
+        "description": "Foundational object-oriented design patterns explained from real problems, with idiomatic examples in TypeScript, Python, Go, and Java."
+      },
+      "software-architectures": {
+        "title": "Software Architectures",
+        "description": "Architectural styles and trade-offs for structuring maintainable backend and full-stack systems."
+      }
+    },
+    "subcategories": {
+      "foundations": "Foundations",
+      "creational": "Creational Patterns",
+      "structural": "Structural Patterns",
+      "behavioral": "Behavioral Patterns",
+      "synthesis": "Decision Guide",
+      "hexagonal-architecture": "Hexagonal Architecture"
+    },
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    }
+  },
+  "readingLists": {
+    "pageDescription": "Structured step-by-step learning tracks designed to take you from fundamentals to senior engineering judgment.",
+    "track1": {
+      "badge": "Track 01 · Fundamentals",
+      "title": "Design Patterns from Zero",
+      "description": "Start here before diving into SOLID, Hexagonal Architecture, or DDD. Learn creational, structural, and behavioral patterns in order.",
+      "upcoming": "Next up in this track: Structural Patterns (7) → Behavioral Patterns (11) → Decision Guide."
+    },
+    "track2": {
+      "badge": "Track 02 · Architecture",
+      "title": "Software Architecture Essentials",
+      "description": "Apply design patterns and clean boundaries to real-world backend systems."
+    }
+  },
   "pages": {
     "index": {
       "hero": {
-        "headline": "by Angel Chávez · Obsidian Notes",
-        "description": "Guides, software architecture notes, and practical tips to level up your engineering craft (without the boring fluff)."
+        "headline": "by Angel Chávez · From Zero to Senior",
+        "description": "Structured engineering guides, design patterns, and architecture notes with real multi-language examples (without the fluff)."
       },
       "latest": {
         "title": "Latest Articles",
@@ -31,7 +72,10 @@
       }
     },
     "articles": {
-      "description": "Deep dives, architecture guides, and hands-on notes from real projects."
+      "description": "Deep dives, design patterns, and hands-on architecture guides.",
+      "all": "All",
+      "previous": "Previous",
+      "next": "Next"
     },
     "coming-soon": {
       "badge": "Work in progress",
