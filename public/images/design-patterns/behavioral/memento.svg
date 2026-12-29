@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Memento Pattern: Originator creating immutable Memento snapshots stored by Caretaker">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DCA006"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="960" height="420" rx="18" fill="#0F1014"/>
+  <rect width="960" height="420" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="418" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <text x="480" y="44" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#E3A876" letter-spacing="2">BEHAVIORAL · ORDER 17</text>
+  <text x="480" y="76" text-anchor="middle" class="mono" font-size="25" font-weight="700" fill="#F4F3F4">Memento Pattern</text>
+  <text x="480" y="99" text-anchor="middle" class="sans" font-size="13.5" fill="#98979A">Capture and restore an object's internal state without exposing its private fields</text>
+
+  <!-- Originator -->
+  <g transform="translate(46, 146)">
+    <rect width="246" height="190" rx="14" fill="#15171D" stroke="#DCA006" stroke-width="1.5"/>
+    <rect width="246" height="4" rx="2" fill="#DCA006"/>
+    <text x="123" y="34" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#DCA006">ORIGINATOR</text>
+    <text x="123" y="58" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#F4F3F4">ConfigEditor</text>
+    <line x1="20" y1="74" x2="226" y2="74" stroke="#262933"/>
+    <text x="20" y="100" class="mono" font-size="12" fill="#98979A">- content: string</text>
+    <text x="20" y="122" class="mono" font-size="12" fill="#98979A">- cursor: number</text>
+    <text x="20" y="150" class="mono" font-size="12" fill="#ECEBEC">+ save(): Memento</text>
+    <text x="20" y="172" class="mono" font-size="12" fill="#10B981">+ restore(m: Memento)</text>
+  </g>
+
+  <!-- Arrows between Originator and Memento -->
+  <line x1="292" y1="210" x2="366" y2="210" stroke="#DCA006" stroke-width="2" marker-end="url(#arrowGold)"/>
+  <text x="329" y="199" text-anchor="middle" class="mono" font-size="10.5" fill="#DCA006">save()</text>
+
+  <line x1="366" y1="272" x2="292" y2="272" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="329" y="290" text-anchor="middle" class="mono" font-size="10.5" fill="#10B981">restore(m)</text>
+
+  <!-- Memento -->
+  <g transform="translate(372, 162)">
+    <rect width="216" height="156" rx="14" fill="#15171D" stroke="#A0673E" stroke-width="1.5"/>
+    <rect width="216" height="4" rx="2" fill="#A0673E"/>
+    <text x="108" y="34" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#E3A876">MEMENTO (IMMUTABLE)</text>
+    <text x="108" y="58" text-anchor="middle" class="mono" font-size="14.5" font-weight="700" fill="#F4F3F4">EditorSnapshot</text>
+    <line x1="20" y1="74" x2="196" y2="74" stroke="#262933"/>
+    <text x="20" y="98" class="mono" font-size="11.5" fill="#ECEBEC">readonly content</text>
+    <text x="20" y="120" class="mono" font-size="11.5" fill="#ECEBEC">readonly cursor</text>
+    <text x="20" y="142" class="mono" font-size="11" fill="#98979A">readonly createdAt</text>
+  </g>
+
+  <line x1="588" y1="240" x2="664" y2="240" stroke="#DCA006" stroke-width="2" marker-end="url(#arrowGold)"/>
+  <text x="626" y="228" text-anchor="middle" class="mono" font-size="10" fill="#DCA006">push / pop</text>
+
+  <!-- Caretaker -->
+  <g transform="translate(670, 146)">
+    <rect width="244" height="190" rx="14" fill="#15171D" stroke="#10B981" stroke-width="1.5"/>
+    <rect width="244" height="4" rx="2" fill="#10B981"/>
+    <text x="122" y="34" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#10B981">CARETAKER</text>
+    <text x="122" y="58" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#F4F3F4">HistoryStack</text>
+    <rect x="24" y="78" width="196" height="26" rx="6" fill="#0F1014" stroke="#DCA006" stroke-opacity="0.6"/>
+    <text x="122" y="95" text-anchor="middle" class="mono" font-size="11" fill="#DCA006">v3 · "timeout=5000"</text>
+    <rect x="24" y="112" width="196" height="26" rx="6" fill="#0F1014" stroke="#262933"/>
+    <text x="122" y="129" text-anchor="middle" class="mono" font-size="11" fill="#ECEBEC">v2 · "timeout=3000"</text>
+    <rect x="24" y="146" width="196" height="26" rx="6" fill="#0F1014" stroke="#262933"/>
+    <text x="122" y="163" text-anchor="middle" class="mono" font-size="11" fill="#98979A">v1 · "timeout=1000"</text>
+  </g>
+
+  <text x="480" y="388" text-anchor="middle" class="sans" font-size="12" fill="#8C8B8E">HistoryStack stores snapshots as opaque tokens — only ConfigEditor reads or mutates their internals</text>
+</svg>

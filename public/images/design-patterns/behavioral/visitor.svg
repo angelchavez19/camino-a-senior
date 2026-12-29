@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-label="Visitor Pattern: Separating operations like HtmlExporter and WordCounter from a stable Document node hierarchy via Double Dispatch">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DCA006"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="960" height="430" rx="18" fill="#0F1014"/>
+  <rect width="960" height="430" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="428" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <text x="480" y="44" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#E3A876" letter-spacing="2">BEHAVIORAL · ORDER 22</text>
+  <text x="480" y="76" text-anchor="middle" class="mono" font-size="25" font-weight="700" fill="#F4F3F4">Visitor Pattern</text>
+  <text x="480" y="99" text-anchor="middle" class="sans" font-size="13.5" fill="#98979A">Add new operations across a stable hierarchy of nodes without modifying the node classes</text>
+
+  <!-- Left column: Stable Element Hierarchy -->
+  <g transform="translate(56, 134)">
+    <rect width="340" height="236" rx="14" fill="#15171D" stroke="#A0673E" stroke-width="1.5"/>
+    <rect width="340" height="4" rx="2" fill="#A0673E"/>
+    <text x="170" y="32" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#E3A876">STABLE ELEMENTS (accept(visitor))</text>
+
+    <rect x="24" y="52" width="292" height="48" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="40" y="73" class="mono" font-size="12.5" font-weight="700" fill="#F4F3F4">HeadingNode</text>
+    <text x="40" y="91" class="mono" font-size="10.5" fill="#98979A">accept(v) → v.visitHeading(this)</text>
+
+    <rect x="24" y="112" width="292" height="48" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="40" y="133" class="mono" font-size="12.5" font-weight="700" fill="#F4F3F4">ParagraphNode</text>
+    <text x="40" y="151" class="mono" font-size="10.5" fill="#98979A">accept(v) → v.visitParagraph(this)</text>
+
+    <rect x="24" y="172" width="292" height="48" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="40" y="193" class="mono" font-size="12.5" font-weight="700" fill="#F4F3F4">CodeBlockNode</text>
+    <text x="40" y="211" class="mono" font-size="10.5" fill="#98979A">accept(v) → v.visitCodeBlock(this)</text>
+  </g>
+
+  <!-- Double dispatch arrows -->
+  <line x1="396" y1="218" x2="556" y2="218" stroke="#DCA006" stroke-width="2" marker-end="url(#arrowGold)"/>
+  <text x="476" y="206" text-anchor="middle" class="mono" font-size="10.5" fill="#DCA006">1. node.accept(v)</text>
+
+  <line x1="556" y1="286" x2="396" y2="286" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="476" y="304" text-anchor="middle" class="mono" font-size="10.5" fill="#10B981">2. v.visitX(node)</text>
+  <text x="476" y="254" text-anchor="middle" class="sans" font-size="11" fill="#98979A">Double Dispatch</text>
+
+  <!-- Right column: Visitors / Operations -->
+  <g transform="translate(564, 134)">
+    <rect width="340" height="236" rx="14" fill="#15171D" stroke="#DCA006" stroke-width="1.5"/>
+    <rect width="340" height="4" rx="2" fill="#DCA006"/>
+    <text x="170" y="32" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#DCA006">EXTENSIBLE VISITORS (OPERATIONS)</text>
+
+    <rect x="24" y="54" width="292" height="74" rx="9" fill="#0F1014" stroke="#10B981" stroke-width="1.4"/>
+    <text x="40" y="78" class="mono" font-size="13" font-weight="700" fill="#10B981">HtmlExportVisitor</text>
+    <text x="40" y="99" class="sans" font-size="11.5" fill="#98979A">Renders &lt;h1&gt;, &lt;p&gt;, &lt;pre&gt;&lt;code&gt;</text>
+    <text x="40" y="117" class="mono" font-size="10.5" fill="#ECEBEC">visitHeading · visitParagraph · visitCode</text>
+
+    <rect x="24" y="144" width="292" height="74" rx="9" fill="#0F1014" stroke="#DCA006" stroke-width="1.4"/>
+    <text x="40" y="168" class="mono" font-size="13" font-weight="700" fill="#DCA006">WordCountVisitor</text>
+    <text x="40" y="189" class="sans" font-size="11.5" fill="#98979A">Counts prose words, ignores code blocks</text>
+    <text x="40" y="207" class="mono" font-size="10.5" fill="#ECEBEC">visitHeading · visitParagraph · visitCode</text>
+  </g>
+
+  <text x="480" y="404" text-anchor="middle" class="sans" font-size="12" fill="#8C8B8E">Trade-off: easy to add new Visitors, expensive to add new Node types (every Visitor must update)</text>
+</svg>

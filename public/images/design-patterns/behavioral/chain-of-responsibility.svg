@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Chain of Responsibility Pattern: Request passing through Auth, RateLimit, Validation, and Controller handlers">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DCA006"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="960" height="420" rx="18" fill="#0F1014"/>
+  <rect width="960" height="420" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="418" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <text x="480" y="44" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#E3A876" letter-spacing="2">BEHAVIORAL · ORDER 13</text>
+  <text x="480" y="76" text-anchor="middle" class="mono" font-size="25" font-weight="700" fill="#F4F3F4">Chain of Responsibility</text>
+  <text x="480" y="99" text-anchor="middle" class="sans" font-size="13.5" fill="#98979A">Each handler either processes/short-circuits the request or delegates to next.handle(req)</text>
+
+  <!-- Incoming Request -->
+  <g transform="translate(36, 152)">
+    <rect width="128" height="92" rx="12" fill="#15171D" stroke="#DCA006" stroke-width="1.5"/>
+    <text x="64" y="34" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#DCA006">REQUEST</text>
+    <text x="64" y="57" text-anchor="middle" class="mono" font-size="12.5" fill="#F4F3F4">POST /orders</text>
+    <text x="64" y="76" text-anchor="middle" class="sans" font-size="11" fill="#98979A">token · ip · body</text>
+  </g>
+
+  <line x1="164" y1="198" x2="200" y2="198" stroke="#DCA006" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+  <!-- Handler 1: Auth -->
+  <g transform="translate(206, 146)">
+    <rect width="154" height="104" rx="12" fill="#15171D" stroke="#A0673E" stroke-width="1.5"/>
+    <rect width="154" height="4" rx="2" fill="#A0673E"/>
+    <text x="77" y="32" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E3A876">HANDLER 1</text>
+    <text x="77" y="56" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#F4F3F4">AuthHandler</text>
+    <text x="77" y="78" text-anchor="middle" class="sans" font-size="11.5" fill="#98979A">Verify JWT token</text>
+    <text x="77" y="95" text-anchor="middle" class="mono" font-size="10.5" fill="#10B981">ok → next()</text>
+  </g>
+
+  <line x1="360" y1="198" x2="394" y2="198" stroke="#DCA006" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+  <!-- Handler 2: RateLimit -->
+  <g transform="translate(400, 146)">
+    <rect width="154" height="104" rx="12" fill="#15171D" stroke="#A0673E" stroke-width="1.5"/>
+    <rect width="154" height="4" rx="2" fill="#A0673E"/>
+    <text x="77" y="32" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E3A876">HANDLER 2</text>
+    <text x="77" y="56" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#F4F3F4">RateLimiter</text>
+    <text x="77" y="78" text-anchor="middle" class="sans" font-size="11.5" fill="#98979A">Check quota / IP</text>
+    <text x="77" y="95" text-anchor="middle" class="mono" font-size="10.5" fill="#10B981">ok → next()</text>
+  </g>
+
+  <line x1="554" y1="198" x2="588" y2="198" stroke="#DCA006" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+  <!-- Handler 3: Validation -->
+  <g transform="translate(594, 146)">
+    <rect width="154" height="104" rx="12" fill="#15171D" stroke="#A0673E" stroke-width="1.5"/>
+    <rect width="154" height="4" rx="2" fill="#A0673E"/>
+    <text x="77" y="32" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E3A876">HANDLER 3</text>
+    <text x="77" y="56" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#F4F3F4">SchemaGuard</text>
+    <text x="77" y="78" text-anchor="middle" class="sans" font-size="11.5" fill="#98979A">Validate payload</text>
+    <text x="77" y="95" text-anchor="middle" class="mono" font-size="10.5" fill="#10B981">ok → next()</text>
+  </g>
+
+  <line x1="748" y1="198" x2="782" y2="198" stroke="#DCA006" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+  <!-- Final Controller -->
+  <g transform="translate(788, 146)">
+    <rect width="136" height="104" rx="12" fill="#15171D" stroke="#10B981" stroke-width="1.5"/>
+    <rect width="136" height="4" rx="2" fill="#10B981"/>
+    <text x="68" y="32" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#10B981">FINAL</text>
+    <text x="68" y="56" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#F4F3F4">OrderHandler</text>
+    <text x="68" y="78" text-anchor="middle" class="sans" font-size="11.5" fill="#98979A">Create order</text>
+    <text x="68" y="95" text-anchor="middle" class="mono" font-size="10.5" fill="#10B981">201 Created</text>
+  </g>
+
+  <!-- Short-circuit arrows -->
+  <line x1="283" y1="250" x2="283" y2="306" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowRed)"/>
+  <line x1="477" y1="250" x2="477" y2="306" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowRed)"/>
+  <line x1="671" y1="250" x2="671" y2="306" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowRed)"/>
+
+  <rect x="218" y="314" width="130" height="36" rx="8" fill="#1C1518" stroke="#EF4444" stroke-opacity="0.55"/>
+  <text x="283" y="336" text-anchor="middle" class="mono" font-size="11.5" fill="#FCA5A5">401 Unauthorized</text>
+
+  <rect x="412" y="314" width="130" height="36" rx="8" fill="#1C1518" stroke="#EF4444" stroke-opacity="0.55"/>
+  <text x="477" y="336" text-anchor="middle" class="mono" font-size="11.5" fill="#FCA5A5">429 Too Many Req</text>
+
+  <rect x="606" y="314" width="130" height="36" rx="8" fill="#1C1518" stroke="#EF4444" stroke-opacity="0.55"/>
+  <text x="671" y="336" text-anchor="middle" class="mono" font-size="11.5" fill="#FCA5A5">400 Bad Request</text>
+
+  <text x="480" y="392" text-anchor="middle" class="sans" font-size="12" fill="#8C8B8E">Adding, reordering, or removing a step never forces you to edit the remaining handlers</text>
+</svg>

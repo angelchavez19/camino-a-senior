@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Mediator Pattern: Comparing chaotic mesh coupling with centralized Mediator hub">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="960" height="440" rx="18" fill="#0F1014"/>
+  <rect width="960" height="440" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="438" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <text x="480" y="44" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#E3A876" letter-spacing="2">BEHAVIORAL · ORDER 16</text>
+  <text x="480" y="76" text-anchor="middle" class="mono" font-size="25" font-weight="700" fill="#F4F3F4">Mediator Pattern</text>
+  <text x="480" y="99" text-anchor="middle" class="sans" font-size="13.5" fill="#98979A">Replace N×(N−1) spaghetti references with one coordinator that owns collaboration rules</text>
+
+  <!-- Left panel: Without Mediator -->
+  <g transform="translate(44, 128)">
+    <rect width="414" height="260" rx="14" fill="#15171D" stroke="#EF4444" stroke-opacity="0.45"/>
+    <text x="207" y="30" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#FCA5A5">WITHOUT MEDIATOR (MANY-TO-MANY)</text>
+
+    <!-- Mesh lines -->
+    <line x1="100" y1="90" x2="314" y2="90" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1.5"/>
+    <line x1="100" y1="205" x2="314" y2="205" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1.5"/>
+    <line x1="100" y1="90" x2="100" y2="205" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1.5"/>
+    <line x1="314" y1="90" x2="314" y2="205" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1.5"/>
+    <line x1="100" y1="90" x2="314" y2="205" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1.5"/>
+    <line x1="314" y1="90" x2="100" y2="205" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1.5"/>
+
+    <rect x="34" y="66" width="132" height="44" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="100" y="93" text-anchor="middle" class="mono" font-size="12" fill="#ECEBEC">CouponInput</text>
+
+    <rect x="248" y="66" width="132" height="44" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="314" y="93" text-anchor="middle" class="mono" font-size="12" fill="#ECEBEC">ShippingBox</text>
+
+    <rect x="34" y="182" width="132" height="44" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="100" y="209" text-anchor="middle" class="mono" font-size="12" fill="#ECEBEC">SummaryPanel</text>
+
+    <rect x="248" y="182" width="132" height="44" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="314" y="209" text-anchor="middle" class="mono" font-size="12" fill="#ECEBEC">PayButton</text>
+  </g>
+
+  <!-- Right panel: With Mediator -->
+  <g transform="translate(502, 128)">
+    <rect width="414" height="260" rx="14" fill="#15171D" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="207" y="30" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#10B981">WITH MEDIATOR (HUB-AND-SPOKE)</text>
+
+    <!-- Spokes -->
+    <line x1="100" y1="88" x2="207" y2="146" stroke="#DCA006" stroke-width="1.8"/>
+    <line x1="314" y1="88" x2="207" y2="146" stroke="#DCA006" stroke-width="1.8"/>
+    <line x1="100" y1="208" x2="207" y2="146" stroke="#DCA006" stroke-width="1.8"/>
+    <line x1="314" y1="208" x2="207" y2="146" stroke="#DCA006" stroke-width="1.8"/>
+
+    <!-- Components -->
+    <rect x="26" y="64" width="130" height="40" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="91" y="89" text-anchor="middle" class="mono" font-size="11.5" fill="#ECEBEC">CouponInput</text>
+
+    <rect x="258" y="64" width="130" height="40" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="323" y="89" text-anchor="middle" class="mono" font-size="11.5" fill="#ECEBEC">ShippingBox</text>
+
+    <rect x="26" y="192" width="130" height="40" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="91" y="217" text-anchor="middle" class="mono" font-size="11.5" fill="#ECEBEC">SummaryPanel</text>
+
+    <rect x="258" y="192" width="130" height="40" rx="9" fill="#0F1014" stroke="#353946"/>
+    <text x="323" y="217" text-anchor="middle" class="mono" font-size="11.5" fill="#ECEBEC">PayButton</text>
+
+    <!-- Hub -->
+    <rect x="122" y="122" width="170" height="48" rx="11" fill="#1C1912" stroke="#DCA006" stroke-width="2"/>
+    <text x="207" y="144" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#DCA006">CheckoutMediator</text>
+    <text x="207" y="160" text-anchor="middle" class="mono" font-size="10" fill="#98979A">notify(sender, event)</text>
+  </g>
+
+  <text x="480" y="416" text-anchor="middle" class="sans" font-size="12" fill="#8C8B8E">Colleagues stay reusable because they only know the Mediator interface, never each other</text>
+</svg>

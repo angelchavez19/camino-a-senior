@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-label="State Pattern: Order lifecycle state machine transitioning Draft, Pending, Paid, and Cancelled">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DCA006"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="960" height="430" rx="18" fill="#0F1014"/>
+  <rect width="960" height="430" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="428" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <text x="480" y="44" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#E3A876" letter-spacing="2">BEHAVIORAL · ORDER 19</text>
+  <text x="480" y="76" text-anchor="middle" class="mono" font-size="25" font-weight="700" fill="#F4F3F4">State Pattern</text>
+  <text x="480" y="99" text-anchor="middle" class="sans" font-size="13.5" fill="#98979A">Each state encapsulates its own valid behavior and allowed transitions instead of giant switch blocks</text>
+
+  <!-- Context header bar -->
+  <rect x="275" y="118" width="410" height="36" rx="10" fill="#15171D" stroke="#262933"/>
+  <text x="480" y="140" text-anchor="middle" class="mono" font-size="12" fill="#ECEBEC">Order (Context) delegates submit() · pay() · cancel() → state</text>
+
+  <!-- State 1: Draft -->
+  <g transform="translate(56, 188)">
+    <rect width="184" height="106" rx="12" fill="#15171D" stroke="#98979A" stroke-width="1.5"/>
+    <rect width="184" height="4" rx="2" fill="#98979A"/>
+    <text x="92" y="34" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#F4F3F4">DraftState</text>
+    <text x="92" y="58" text-anchor="middle" class="sans" font-size="11.5" fill="#98979A">Editable cart items</text>
+    <text x="92" y="80" text-anchor="middle" class="mono" font-size="10.5" fill="#DCA006">submit() → Pending</text>
+    <text x="92" y="96" text-anchor="middle" class="mono" font-size="10.5" fill="#EF4444">pay() → error</text>
+  </g>
+
+  <line x1="240" y1="241" x2="316" y2="241" stroke="#DCA006" stroke-width="2" marker-end="url(#arrowGold)"/>
+  <text x="278" y="230" text-anchor="middle" class="mono" font-size="10.5" fill="#DCA006">submit()</text>
+
+  <!-- State 2: Pending -->
+  <g transform="translate(322, 188)">
+    <rect width="200" height="106" rx="12" fill="#15171D" stroke="#DCA006" stroke-width="1.5"/>
+    <rect width="200" height="4" rx="2" fill="#DCA006"/>
+    <text x="100" y="34" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#DCA006">PendingState</text>
+    <text x="100" y="58" text-anchor="middle" class="sans" font-size="11.5" fill="#98979A">Awaiting payment</text>
+    <text x="100" y="80" text-anchor="middle" class="mono" font-size="10.5" fill="#10B981">pay() → Paid</text>
+    <text x="100" y="96" text-anchor="middle" class="mono" font-size="10.5" fill="#FCA5A5">cancel() → Cancelled</text>
+  </g>
+
+  <!-- Transition Pending -> Paid -->
+  <line x1="522" y1="220" x2="656" y2="200" stroke="#DCA006" stroke-width="2" marker-end="url(#arrowGold)"/>
+  <text x="588" y="198" text-anchor="middle" class="mono" font-size="10.5" fill="#10B981">pay()</text>
+
+  <!-- Transition Pending -> Cancelled -->
+  <line x1="522" y1="264" x2="656" y2="308" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowRed)"/>
+  <text x="588" y="302" text-anchor="middle" class="mono" font-size="10.5" fill="#FCA5A5">cancel()</text>
+
+  <!-- State 3: Paid -->
+  <g transform="translate(662, 160)">
+    <rect width="234" height="86" rx="12" fill="#15171D" stroke="#10B981" stroke-width="1.5"/>
+    <rect width="234" height="4" rx="2" fill="#10B981"/>
+    <text x="117" y="32" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#10B981">PaidState</text>
+    <text x="117" y="54" text-anchor="middle" class="sans" font-size="11.5" fill="#98979A">Locked · triggers fulfillment</text>
+    <text x="117" y="74" text-anchor="middle" class="mono" font-size="10.5" fill="#EF4444">cancel() → use refund flow</text>
+  </g>
+
+  <!-- State 4: Cancelled -->
+  <g transform="translate(662, 276)">
+    <rect width="234" height="86" rx="12" fill="#15171D" stroke="#EF4444" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect width="234" height="4" rx="2" fill="#EF4444"/>
+    <text x="117" y="32" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#FCA5A5">CancelledState</text>
+    <text x="117" y="54" text-anchor="middle" class="sans" font-size="11.5" fill="#98979A">Terminal state</text>
+    <text x="117" y="74" text-anchor="middle" class="mono" font-size="10.5" fill="#98979A">all transitions rejected</text>
+  </g>
+
+  <text x="480" y="402" text-anchor="middle" class="sans" font-size="12" fill="#8C8B8E">Impossible transitions fail explicitly inside the state class — invalid order states become unrepresentable</text>
+</svg>

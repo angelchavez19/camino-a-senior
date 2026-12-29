@@ -68,14 +68,15 @@
     <text x="20" y="34" class="mono" font-size="12" font-weight="700" fill="#A0673E">03 · BEHAVIORAL (11)</text>
     <text x="20" y="55" class="sans" font-size="12.5" fill="#98979A">How objects communicate</text>
     <line x1="20" y1="68" x2="240" y2="68" stroke="#242731"/>
-    <g class="mono" font-size="12.5" fill="#C4C2C3">
-      <text x="24" y="94">· Chain of Resp.</text>
-      <text x="24" y="118">· Command · Iterator</text>
-      <text x="24" y="142">· Mediator · Memento</text>
-      <text x="24" y="166">· Observer · State</text>
-      <text x="24" y="190">· Strategy</text>
-      <text x="24" y="214">· Template · Visitor</text>
-      <text x="24" y="238">· Interpreter</text>
+    <g class="mono" font-size="12" fill="#ECEBEC">
+      <text x="24" y="92">· Chain · Command</text>
+      <text x="24" y="114">· Iterator · Mediator</text>
+      <text x="24" y="136">· Memento · Observer</text>
+      <text x="24" y="158">· State · Strategy</text>
+      <text x="24" y="180">· Template · Visitor</text>
+      <text x="24" y="202">· Interpreter</text>
     </g>
+    <rect x="20" y="232" width="110" height="20" rx="6" fill="#A0673E" fill-opacity="0.22"/>
+    <text x="75" y="246" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E3A876">PHASE 3 · LIVE</text>
   </g>
 </svg>
