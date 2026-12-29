@@ -258,46 +258,48 @@ useSeoMeta({
         <template #default="{ open }">
           <button
             type="button"
-            class="w-full min-w-0 text-left p-4 sm:p-7 flex flex-col sm:flex-row sm:items-start justify-between gap-3.5 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+            class="block w-full text-left p-4 sm:p-7 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
           >
-            <div class="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
-              <div class="flex shrink-0 items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#DCA006]/12 border border-[#DCA006]/35 text-[#DCA006]">
-                <UIcon :name="topic.icon" class="w-5 h-5" />
-              </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] items-start gap-3.5 sm:gap-4 w-full">
+              <div class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 sm:gap-3.5 min-w-0">
+                <div class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#DCA006]/12 border border-[#DCA006]/35 text-[#DCA006]">
+                  <UIcon :name="topic.icon" class="w-5 h-5" />
+                </div>
 
-              <div class="min-w-0 flex-1">
-                <h2 class="font-mono font-bold text-base sm:text-xl text-highlighted break-words">
-                  {{ getTopicTitle(topic.key) }}
-                </h2>
-                <p v-if="getTopicDescription(topic.key)" class="mt-1 text-xs sm:text-sm text-muted max-w-2xl break-words">
-                  {{ getTopicDescription(topic.key) }}
-                </p>
+                <div class="min-w-0">
+                  <h2 class="font-mono font-bold text-base sm:text-xl text-highlighted break-words">
+                    {{ getTopicTitle(topic.key) }}
+                  </h2>
+                  <p v-if="getTopicDescription(topic.key)" class="mt-1 text-xs sm:text-sm text-muted max-w-2xl break-words">
+                    {{ getTopicDescription(topic.key) }}
+                  </p>
 
-                <!-- Preview chips when collapsed -->
-                <div v-if="!open && topic.subcategories.length > 0" class="mt-3 flex flex-wrap gap-1.5">
-                  <span
-                    v-for="sub in topic.subcategories"
-                    :key="sub.key"
-                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-(--ui-bg) border border-(--ui-border-muted) font-mono text-[11px] text-muted max-w-full"
-                  >
-                    <span class="truncate">{{ getSubcategoryTitle(sub.key) }}</span>
-                    <span class="text-[#DCA006] shrink-0">({{ sub.posts.length }})</span>
-                  </span>
+                  <!-- Preview chips when collapsed -->
+                  <div v-if="!open && topic.subcategories.length > 0" class="mt-3 flex flex-wrap gap-1.5">
+                    <span
+                      v-for="sub in topic.subcategories"
+                      :key="sub.key"
+                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-(--ui-bg) border border-(--ui-border-muted) font-mono text-[11px] text-muted max-w-full"
+                    >
+                      <span class="truncate">{{ getSubcategoryTitle(sub.key) }}</span>
+                      <span class="text-[#DCA006] shrink-0">({{ sub.posts.length }})</span>
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-(--ui-border-muted) w-full sm:w-auto">
-              <UBadge color="primary" variant="subtle" class="font-mono">
-                {{ topic.total }} {{ $t("topics.articlesCount") }}
-              </UBadge>
-              <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-(--ui-bg) border border-(--ui-border-muted)">
-                <UIcon
-                  name="i-lucide-chevron-down"
-                  class="w-4 h-4 transition-transform duration-200"
-                  :class="open ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
-                />
-              </span>
+              <div class="flex items-center justify-between sm:justify-end gap-2.5 sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-(--ui-border-muted)">
+                <UBadge color="primary" variant="subtle" class="font-mono whitespace-nowrap">
+                  {{ topic.total }} {{ $t("topics.articlesCount") }}
+                </UBadge>
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-(--ui-bg) border border-(--ui-border-muted) shrink-0">
+                  <UIcon
+                    name="i-lucide-chevron-down"
+                    class="w-4 h-4 transition-transform duration-200"
+                    :class="open ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
+                  />
+                </span>
+              </div>
             </div>
           </button>
         </template>
@@ -316,22 +318,24 @@ useSeoMeta({
                 <template #default="{ open: subOpen }">
                   <button
                     type="button"
-                    class="w-full min-w-0 text-left px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+                    class="block w-full text-left px-3.5 sm:px-4 py-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
                   >
-                    <span class="font-mono font-semibold text-xs uppercase tracking-wider text-[#DCA006] truncate">
-                      {{ getSubcategoryTitle(sub.key) }}
-                    </span>
-
-                    <span class="flex items-center gap-2 shrink-0">
-                      <span class="px-2 py-0.5 rounded-md bg-(--ui-bg-elevated) border border-(--ui-border) font-mono text-[11px] text-muted">
-                        {{ sub.posts.length }}
+                    <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 w-full">
+                      <span class="font-mono font-semibold text-xs uppercase tracking-wider text-[#DCA006] truncate">
+                        {{ getSubcategoryTitle(sub.key) }}
                       </span>
-                      <UIcon
-                        name="i-lucide-chevron-down"
-                        class="w-4 h-4 transition-transform duration-200"
-                        :class="subOpen ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
-                      />
-                    </span>
+
+                      <span class="flex items-center gap-2 shrink-0">
+                        <span class="px-2 py-0.5 rounded-md bg-(--ui-bg-elevated) border border-(--ui-border) font-mono text-[11px] text-muted">
+                          {{ sub.posts.length }}
+                        </span>
+                        <UIcon
+                          name="i-lucide-chevron-down"
+                          class="w-4 h-4 transition-transform duration-200"
+                          :class="subOpen ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
+                        />
+                      </span>
+                    </div>
                   </button>
                 </template>
 

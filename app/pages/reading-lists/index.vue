@@ -238,52 +238,54 @@ useSeoMeta({
         <template #default="{ open }">
           <button
             type="button"
-            class="w-full min-w-0 text-left p-4 sm:p-7 flex flex-col sm:flex-row sm:items-start justify-between gap-3.5 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+            class="block w-full text-left p-4 sm:p-7 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
           >
-            <div class="min-w-0 flex-1">
-              <span class="font-mono text-xs uppercase tracking-wider text-[#DCA006]">
-                {{ $t("readingLists.track1.badge") }}
-              </span>
-              <h2 class="mt-1 font-mono font-bold text-base sm:text-xl text-highlighted break-words">
-                {{ $t("readingLists.track1.title") }}
-              </h2>
-              <p class="mt-1 text-xs sm:text-sm text-muted max-w-2xl break-words">
-                {{ $t("readingLists.track1.description") }}
-              </p>
+            <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] items-start gap-3.5 sm:gap-4 w-full">
+              <div class="min-w-0">
+                <span class="font-mono text-xs uppercase tracking-wider text-[#DCA006]">
+                  {{ $t("readingLists.track1.badge") }}
+                </span>
+                <h2 class="mt-1 font-mono font-bold text-base sm:text-xl text-highlighted break-words">
+                  {{ $t("readingLists.track1.title") }}
+                </h2>
+                <p class="mt-1 text-xs sm:text-sm text-muted max-w-2xl break-words">
+                  {{ $t("readingLists.track1.description") }}
+                </p>
 
-              <!-- Section preview chips when collapsed -->
-              <div v-if="!open" class="mt-3 flex flex-wrap gap-1.5">
-                <span
-                  v-for="section in designPatternSections"
-                  :key="section.key"
-                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-(--ui-bg) border border-(--ui-border-muted) font-mono text-[11px] text-muted max-w-full"
+                <!-- Section preview chips when collapsed -->
+                <div v-if="!open" class="mt-3 flex flex-wrap gap-1.5">
+                  <span
+                    v-for="section in designPatternSections"
+                    :key="section.key"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-(--ui-bg) border border-(--ui-border-muted) font-mono text-[11px] text-muted max-w-full"
+                  >
+                    <span class="text-[#A0673E] shrink-0">{{ section.rangeLabel }}</span>
+                    <span class="truncate">{{ getSubcategoryTitle(section.key) }}</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-2.5 sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-(--ui-border-muted)">
+                <UBadge
+                  :color="allDesignPatternPosts.length >= 25 ? 'success' : 'primary'"
+                  variant="subtle"
+                  class="font-mono whitespace-nowrap"
                 >
-                  <span class="text-[#A0673E] shrink-0">{{ section.rangeLabel }}</span>
-                  <span class="truncate">{{ getSubcategoryTitle(section.key) }}</span>
+                  <template v-if="isSearching">
+                    {{ filteredDesignPatternPosts.length }} / {{ allDesignPatternPosts.length }}
+                  </template>
+                  <template v-else>
+                    {{ allDesignPatternPosts.length }} / 25
+                  </template>
+                </UBadge>
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-(--ui-bg) border border-(--ui-border-muted) shrink-0">
+                  <UIcon
+                    name="i-lucide-chevron-down"
+                    class="w-4 h-4 transition-transform duration-200"
+                    :class="open ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
+                  />
                 </span>
               </div>
-            </div>
-
-            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-(--ui-border-muted) w-full sm:w-auto">
-              <UBadge
-                :color="allDesignPatternPosts.length >= 25 ? 'success' : 'primary'"
-                variant="subtle"
-                class="font-mono"
-              >
-                <template v-if="isSearching">
-                  {{ filteredDesignPatternPosts.length }} / {{ allDesignPatternPosts.length }}
-                </template>
-                <template v-else>
-                  {{ allDesignPatternPosts.length }} / 25
-                </template>
-              </UBadge>
-              <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-(--ui-bg) border border-(--ui-border-muted)">
-                <UIcon
-                  name="i-lucide-chevron-down"
-                  class="w-4 h-4 transition-transform duration-200"
-                  :class="open ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
-                />
-              </span>
             </div>
           </button>
         </template>
@@ -302,26 +304,28 @@ useSeoMeta({
               <template #default="{ open: sectionOpen }">
                 <button
                   type="button"
-                  class="w-full min-w-0 text-left px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+                  class="block w-full text-left px-3.5 sm:px-4 py-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
                 >
-                  <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-                    <span class="px-2 py-0.5 rounded-md bg-[#DCA006]/12 border border-[#DCA006]/30 font-mono text-[11px] font-bold text-[#DCA006] shrink-0">
-                      {{ section.rangeLabel }}
-                    </span>
-                    <span class="font-mono font-semibold text-xs sm:text-sm text-highlighted truncate">
-                      {{ getSubcategoryTitle(section.key) }}
-                    </span>
-                  </div>
+                  <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 w-full">
+                    <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                      <span class="px-2 py-0.5 rounded-md bg-[#DCA006]/12 border border-[#DCA006]/30 font-mono text-[11px] font-bold text-[#DCA006] shrink-0">
+                        {{ section.rangeLabel }}
+                      </span>
+                      <span class="font-mono font-semibold text-xs sm:text-sm text-highlighted truncate">
+                        {{ getSubcategoryTitle(section.key) }}
+                      </span>
+                    </div>
 
-                  <div class="flex items-center gap-2 shrink-0">
-                    <span class="font-mono text-xs text-muted">
-                      {{ section.posts.length }}
-                    </span>
-                    <UIcon
-                      name="i-lucide-chevron-down"
-                      class="w-4 h-4 transition-transform duration-200"
-                      :class="sectionOpen ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
-                    />
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="font-mono text-xs text-muted">
+                        {{ section.posts.length }}
+                      </span>
+                      <UIcon
+                        name="i-lucide-chevron-down"
+                        class="w-4 h-4 transition-transform duration-200"
+                        :class="sectionOpen ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
+                      />
+                    </div>
                   </div>
                 </button>
               </template>
@@ -370,31 +374,33 @@ useSeoMeta({
         <template #default="{ open }">
           <button
             type="button"
-            class="w-full min-w-0 text-left p-4 sm:p-7 flex flex-col sm:flex-row sm:items-start justify-between gap-3.5 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+            class="block w-full text-left p-4 sm:p-7 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
           >
-            <div class="min-w-0 flex-1">
-              <span class="font-mono text-xs uppercase tracking-wider text-[#A0673E]">
-                {{ $t("readingLists.track2.badge") }}
-              </span>
-              <h2 class="mt-1 font-mono font-bold text-base sm:text-xl text-highlighted break-words">
-                {{ $t("readingLists.track2.title") }}
-              </h2>
-              <p class="mt-1 text-xs sm:text-sm text-muted max-w-2xl break-words">
-                {{ $t("readingLists.track2.description") }}
-              </p>
-            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] items-start gap-3.5 sm:gap-4 w-full">
+              <div class="min-w-0">
+                <span class="font-mono text-xs uppercase tracking-wider text-[#A0673E]">
+                  {{ $t("readingLists.track2.badge") }}
+                </span>
+                <h2 class="mt-1 font-mono font-bold text-base sm:text-xl text-highlighted break-words">
+                  {{ $t("readingLists.track2.title") }}
+                </h2>
+                <p class="mt-1 text-xs sm:text-sm text-muted max-w-2xl break-words">
+                  {{ $t("readingLists.track2.description") }}
+                </p>
+              </div>
 
-            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-(--ui-border-muted) w-full sm:w-auto">
-              <UBadge color="neutral" variant="subtle" class="font-mono">
-                {{ architecturePosts.length }} {{ $t("topics.articlesCount") }}
-              </UBadge>
-              <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-(--ui-bg) border border-(--ui-border-muted)">
-                <UIcon
-                  name="i-lucide-chevron-down"
-                  class="w-4 h-4 transition-transform duration-200"
-                  :class="open ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
-                />
-              </span>
+              <div class="flex items-center justify-between sm:justify-end gap-2.5 sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-(--ui-border-muted)">
+                <UBadge color="neutral" variant="subtle" class="font-mono whitespace-nowrap">
+                  {{ architecturePosts.length }} {{ $t("topics.articlesCount") }}
+                </UBadge>
+                <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-(--ui-bg) border border-(--ui-border-muted) shrink-0">
+                  <UIcon
+                    name="i-lucide-chevron-down"
+                    class="w-4 h-4 transition-transform duration-200"
+                    :class="open ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
+                  />
+                </span>
+              </div>
             </div>
           </button>
         </template>
