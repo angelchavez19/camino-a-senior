@@ -22,6 +22,12 @@
   "topics": {
     "pageDescription": "Explora todos los artículos organizados por tema y orden de aprendizaje.",
     "articlesCount": "artículos",
+    "searchPlaceholder": "Buscar tema, patrón o etiqueta...",
+    "expandAll": "Expandir todo",
+    "collapseAll": "Colapsar todo",
+    "noResults": "No se encontraron artículos que coincidan con tu búsqueda.",
+    "clearSearch": "Limpiar búsqueda",
+    "matchesCount": "coincidencias",
     "categories": {
       "design-patterns": {
         "title": "Patrones de Diseño",

@@ -22,6 +22,12 @@
   "topics": {
     "pageDescription": "Explore articles organized cleanly by engineering topic and progression order.",
     "articlesCount": "articles",
+    "searchPlaceholder": "Search topic, pattern, or tag...",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "noResults": "No articles matched your search.",
+    "clearSearch": "Clear search",
+    "matchesCount": "matches",
     "categories": {
       "design-patterns": {
         "title": "Design Patterns",

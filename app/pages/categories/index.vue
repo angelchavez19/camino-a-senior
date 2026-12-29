@@ -33,9 +33,55 @@ const TOPIC_META: Record<string, { icon: string; subOrder: string[] }> = {
   },
 };
 
+const searchQuery = ref("");
+const openTopics = ref<Record<string, boolean>>({});
+const openSubcategories = ref<Record<string, boolean>>({});
+
+const normalizeText = (value: string): string =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+const normalizedQuery = computed(() => normalizeText(searchQuery.value.trim()));
+const isSearching = computed(() => normalizedQuery.value.length > 0);
+
+const getTopicTitle = (key: string): string => {
+  const path = `topics.categories.${key}.title`;
+  return t(path) === path ? key : t(path);
+};
+
+const getTopicDescription = (key: string): string => {
+  const path = `topics.categories.${key}.description`;
+  return t(path) === path ? "" : t(path);
+};
+
+const getSubcategoryTitle = (key: string): string => {
+  const path = `topics.subcategories.${key}`;
+  return t(path) === path ? key : t(path);
+};
+
+const matchesQuery = (post: PostSummary, query: string): boolean => {
+  if (!query) return true;
+  const haystack = [
+    post.title,
+    post.description ?? "",
+    post.category ? getTopicTitle(post.category) : "",
+    post.subcategory ? getSubcategoryTitle(post.subcategory) : "",
+    ...(post.tags ?? []),
+  ]
+    .map(normalizeText)
+    .join(" ");
+
+  return query.split(/\s+/).every((token) => haystack.includes(token));
+};
+
 const groupedTopics = computed<TopicGroup[]>(() => {
+  const query = normalizedQuery.value;
   const byCategory = new Map<string, PostSummary[]>();
+
   for (const post of posts.value ?? []) {
+    if (!matchesQuery(post, query)) continue;
     const cat = post.category ?? "general";
     const list = byCategory.get(cat) ?? [];
     list.push(post);
@@ -77,19 +123,45 @@ const groupedTopics = computed<TopicGroup[]>(() => {
   });
 });
 
-const getTopicTitle = (key: string): string => {
-  const path = `topics.categories.${key}.title`;
-  return t(path) === path ? key : t(path);
+const totalVisibleArticles = computed(() =>
+  groupedTopics.value.reduce((sum, topic) => sum + topic.total, 0)
+);
+
+const subStateKey = (topicKey: string, subKey: string) => `${topicKey}:${subKey}`;
+
+const isTopicOpen = (topicKey: string): boolean =>
+  isSearching.value || Boolean(openTopics.value[topicKey]);
+
+const isSubOpen = (topicKey: string, subKey: string): boolean =>
+  isSearching.value || Boolean(openSubcategories.value[subStateKey(topicKey, subKey)]);
+
+const setTopicOpen = (topicKey: string, value: boolean) => {
+  if (isSearching.value) return;
+  openTopics.value[topicKey] = value;
 };
 
-const getTopicDescription = (key: string): string => {
-  const path = `topics.categories.${key}.description`;
-  return t(path) === path ? "" : t(path);
+const setSubOpen = (topicKey: string, subKey: string, value: boolean) => {
+  if (isSearching.value) return;
+  openSubcategories.value[subStateKey(topicKey, subKey)] = value;
 };
 
-const getSubcategoryTitle = (key: string): string => {
-  const path = `topics.subcategories.${key}`;
-  return t(path) === path ? key : t(path);
+const allExpanded = computed(() => {
+  if (groupedTopics.value.length === 0) return false;
+  return groupedTopics.value.every(
+    (topic) =>
+      isTopicOpen(topic.key) &&
+      topic.subcategories.every((sub) => isSubOpen(topic.key, sub.key))
+  );
+});
+
+const toggleAll = () => {
+  const target = !allExpanded.value;
+  for (const topic of groupedTopics.value) {
+    openTopics.value[topic.key] = target;
+    for (const sub of topic.subcategories) {
+      openSubcategories.value[subStateKey(topic.key, sub.key)] = target;
+    }
+  }
 };
 
 useSeoMeta({
@@ -104,72 +176,196 @@ useSeoMeta({
       :title="$t('navigation.categories')"
       :description="$t('topics.pageDescription')"
       :ui="{ title: 'font-mono tracking-tight' }"
-      class="mb-10"
+      class="mb-6"
     />
 
-    <div class="flex flex-col gap-8">
-      <section
+    <!-- Search + Expand/Collapse toolbar -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8">
+      <div class="relative flex-1">
+        <UInput
+          v-model="searchQuery"
+          icon="i-lucide-search"
+          size="lg"
+          :placeholder="$t('topics.searchPlaceholder')"
+          class="w-full"
+          :ui="{ base: 'font-mono text-sm' }"
+        >
+          <template v-if="searchQuery" #trailing>
+            <UButton
+              color="neutral"
+              variant="link"
+              size="xs"
+              icon="i-lucide-x"
+              :aria-label="$t('topics.clearSearch')"
+              @click="searchQuery = ''"
+            />
+          </template>
+        </UInput>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-2.5">
+        <span
+          v-if="isSearching"
+          class="font-mono text-xs text-muted px-2.5 py-1.5 rounded-lg bg-(--ui-bg-elevated) border border-(--ui-border)"
+        >
+          {{ totalVisibleArticles }} {{ $t("topics.matchesCount") }}
+        </span>
+
+        <UButton
+          v-if="!isSearching && groupedTopics.length > 0"
+          color="neutral"
+          variant="outline"
+          size="md"
+          :icon="allExpanded ? 'i-lucide-chevrons-down-up' : 'i-lucide-chevrons-up-down'"
+          class="font-mono text-xs cursor-pointer"
+          @click="toggleAll"
+        >
+          {{ allExpanded ? $t("topics.collapseAll") : $t("topics.expandAll") }}
+        </UButton>
+      </div>
+    </div>
+
+    <!-- Empty search state -->
+    <div
+      v-if="groupedTopics.length === 0"
+      class="flex flex-col items-center justify-center gap-3 p-10 rounded-2xl bg-(--ui-bg-elevated) border border-dashed border-(--ui-border) text-center"
+    >
+      <UIcon name="i-lucide-search-x" class="w-8 h-8 text-muted" />
+      <p class="font-mono text-sm text-muted">
+        {{ $t("topics.noResults") }}
+      </p>
+      <UButton
+        color="primary"
+        variant="subtle"
+        size="sm"
+        class="font-mono text-xs cursor-pointer"
+        @click="searchQuery = ''"
+      >
+        {{ $t("topics.clearSearch") }}
+      </UButton>
+    </div>
+
+    <!-- Collapsible Topic Cards -->
+    <div v-else class="flex flex-col gap-5">
+      <UCollapsible
         v-for="topic in groupedTopics"
         :key="topic.key"
-        class="p-6 sm:p-8 rounded-2xl bg-(--ui-bg-elevated) border border-(--ui-border)"
+        :open="isTopicOpen(topic.key)"
+        :unmount-on-hide="false"
+        class="rounded-2xl bg-(--ui-bg-elevated) border border-(--ui-border) hover:border-[#DCA006]/45 transition-colors overflow-hidden"
+        @update:open="(val) => setTopicOpen(topic.key, val)"
       >
-        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 mb-6 border-b border-(--ui-border)">
-          <div class="flex items-start gap-3.5">
-            <div class="flex shrink-0 items-center justify-center w-11 h-11 rounded-xl bg-[#DCA006]/12 border border-[#DCA006]/35 text-[#DCA006]">
-              <UIcon :name="topic.icon" class="w-5 h-5" />
-            </div>
-            <div>
-              <h2 class="font-mono font-bold text-xl text-highlighted">
-                {{ getTopicTitle(topic.key) }}
-              </h2>
-              <p v-if="getTopicDescription(topic.key)" class="mt-1 text-sm text-muted max-w-2xl">
-                {{ getTopicDescription(topic.key) }}
-              </p>
-            </div>
-          </div>
-
-          <UBadge color="primary" variant="subtle" class="font-mono">
-            {{ topic.total }} {{ $t("topics.articlesCount") }}
-          </UBadge>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div
-            v-for="sub in topic.subcategories"
-            :key="sub.key"
-            class="flex flex-col gap-3 p-4 rounded-xl bg-(--ui-bg) border border-(--ui-border-muted)"
+        <template #default="{ open }">
+          <button
+            type="button"
+            class="w-full text-left p-5 sm:p-7 flex flex-wrap items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
           >
-            <h3 class="font-mono font-semibold text-xs uppercase tracking-wider text-[#DCA006]">
-              {{ getSubcategoryTitle(sub.key) }}
-            </h3>
+            <div class="flex items-start gap-3.5 min-w-0 flex-1">
+              <div class="flex shrink-0 items-center justify-center w-11 h-11 rounded-xl bg-[#DCA006]/12 border border-[#DCA006]/35 text-[#DCA006]">
+                <UIcon :name="topic.icon" class="w-5 h-5" />
+              </div>
 
-            <ul class="flex flex-col gap-2">
-              <li v-for="article in sub.posts" :key="article.id">
-                <NuxtLink
-                  :to="localePath(`/articles${stripLocaleFromPath(article.path)}`)"
-                  class="group flex items-start justify-between gap-3 py-1.5 text-sm text-toned hover:text-[#DCA006] transition-colors"
-                >
-                  <span class="flex items-baseline gap-2 min-w-0">
-                    <span
-                      v-if="article.order !== undefined"
-                      class="font-mono text-xs text-[#A0673E] shrink-0"
-                    >
-                      {{ String(article.order).padStart(2, "0") }}.
-                    </span>
-                    <span class="font-medium truncate group-hover:underline">
-                      {{ article.title }}
-                    </span>
+              <div class="min-w-0 flex-1">
+                <h2 class="font-mono font-bold text-lg sm:text-xl text-highlighted">
+                  {{ getTopicTitle(topic.key) }}
+                </h2>
+                <p v-if="getTopicDescription(topic.key)" class="mt-1 text-sm text-muted max-w-2xl">
+                  {{ getTopicDescription(topic.key) }}
+                </p>
+
+                <!-- Preview chips when collapsed -->
+                <div v-if="!open && topic.subcategories.length > 0" class="mt-3 flex flex-wrap gap-1.5">
+                  <span
+                    v-for="sub in topic.subcategories"
+                    :key="sub.key"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-(--ui-bg) border border-(--ui-border-muted) font-mono text-[11px] text-muted"
+                  >
+                    <span>{{ getSubcategoryTitle(sub.key) }}</span>
+                    <span class="text-[#DCA006]">({{ sub.posts.length }})</span>
                   </span>
-                  <UIcon
-                    name="i-lucide-arrow-right"
-                    class="w-4 h-4 shrink-0 mt-0.5 text-muted group-hover:text-[#DCA006] transition-transform group-hover:translate-x-0.5"
-                  />
-                </NuxtLink>
-              </li>
-            </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0 self-center">
+              <UBadge color="primary" variant="subtle" class="font-mono">
+                {{ topic.total }} {{ $t("topics.articlesCount") }}
+              </UBadge>
+              <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-(--ui-bg) border border-(--ui-border-muted)">
+                <UIcon
+                  name="i-lucide-chevron-down"
+                  class="w-4 h-4 transition-transform duration-200"
+                  :class="open ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
+                />
+              </span>
+            </div>
+          </button>
+        </template>
+
+        <template #content>
+          <div class="px-5 sm:px-7 pb-6 pt-2 border-t border-(--ui-border)">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3">
+              <UCollapsible
+                v-for="sub in topic.subcategories"
+                :key="sub.key"
+                :open="isSubOpen(topic.key, sub.key)"
+                :unmount-on-hide="false"
+                class="rounded-xl bg-(--ui-bg) border border-(--ui-border-muted) hover:border-[#DCA006]/40 transition-colors overflow-hidden self-start"
+                @update:open="(val) => setSubOpen(topic.key, sub.key, val)"
+              >
+                <template #default="{ open: subOpen }">
+                  <button
+                    type="button"
+                    class="w-full text-left px-4 py-3 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+                  >
+                    <span class="font-mono font-semibold text-xs uppercase tracking-wider text-[#DCA006]">
+                      {{ getSubcategoryTitle(sub.key) }}
+                    </span>
+
+                    <span class="flex items-center gap-2 shrink-0">
+                      <span class="px-2 py-0.5 rounded-md bg-(--ui-bg-elevated) border border-(--ui-border) font-mono text-[11px] text-muted">
+                        {{ sub.posts.length }}
+                      </span>
+                      <UIcon
+                        name="i-lucide-chevron-down"
+                        class="w-4 h-4 transition-transform duration-200"
+                        :class="subOpen ? 'rotate-180 text-[#DCA006]' : 'text-muted'"
+                      />
+                    </span>
+                  </button>
+                </template>
+
+                <template #content>
+                  <ul class="flex flex-col gap-1.5 px-4 pb-3.5 pt-2 border-t border-(--ui-border-muted)">
+                    <li v-for="article in sub.posts" :key="article.id">
+                      <NuxtLink
+                        :to="localePath(`/articles${stripLocaleFromPath(article.path)}`)"
+                        class="group flex items-start justify-between gap-3 py-1.5 text-sm text-toned hover:text-[#DCA006] transition-colors"
+                      >
+                        <span class="flex items-baseline gap-2 min-w-0">
+                          <span
+                            v-if="article.order !== undefined"
+                            class="font-mono text-xs text-[#A0673E] shrink-0"
+                          >
+                            {{ String(article.order).padStart(2, "0") }}.
+                          </span>
+                          <span class="font-medium truncate group-hover:underline">
+                            {{ article.title }}
+                          </span>
+                        </span>
+                        <UIcon
+                          name="i-lucide-arrow-right"
+                          class="w-4 h-4 shrink-0 mt-0.5 text-muted group-hover:text-[#DCA006] transition-transform group-hover:translate-x-0.5"
+                        />
+                      </NuxtLink>
+                    </li>
+                  </ul>
+                </template>
+              </UCollapsible>
+            </div>
           </div>
-        </div>
-      </section>
+        </template>
+      </UCollapsible>
     </div>
   </UPage>
 </template>
