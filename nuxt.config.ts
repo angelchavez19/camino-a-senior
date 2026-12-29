@@ -10,6 +10,10 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "@nuxtjs/i18n",
   ],
+  colorMode: {
+    preference: "dark",
+    fallback: "dark",
+  },
   i18n: {
     // NOTE: If change locales, also update the ~/types/i18n.ts file
     vueI18n: "./i18n.config.ts",

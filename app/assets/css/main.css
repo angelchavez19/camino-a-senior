@@ -1,3 +1,103 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 @plugin '@tailwindcss/typography';
+
+@theme static {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Obsidian & Gold brand scale mapped onto amber (matches angelchavez.dev & Pywal16) */
+  --color-amber-50: #fefce8;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #f6c945;
+  --color-amber-400: #eab308;
+  --color-amber-500: #dca006;
+  --color-amber-600: #b88404;
+  --color-amber-700: #926705;
+  --color-amber-800: #76510b;
+  --color-amber-900: #63430e;
+  --color-amber-950: #392305;
+
+  --color-copper-50: #fbf6f2;
+  --color-copper-100: #f4e8df;
+  --color-copper-200: #e7cebc;
+  --color-copper-300: #d5ac90;
+  --color-copper-400: #bd8560;
+  --color-copper-500: #a0673e;
+  --color-copper-600: #875231;
+  --color-copper-700: #6d4129;
+  --color-copper-800: #593524;
+  --color-copper-900: #492c20;
+  --color-copper-950: #28160f;
+}
+
+/* Obsidian & Gold semantic tokens in dark mode */
+.dark {
+  --ui-bg: #0f1014;
+  --ui-bg-muted: #13151b;
+  --ui-bg-elevated: #15171d;
+  --ui-bg-accented: #1b1e26;
+  --ui-bg-inverted: #f4f3f4;
+
+  --ui-border: #262933;
+  --ui-border-muted: #1d2028;
+  --ui-border-accented: #343846;
+
+  --ui-text: #ecebec;
+  --ui-text-highlighted: #f4f3f4;
+  --ui-text-toned: #c4c2c3;
+  --ui-text-muted: #98979a;
+  --ui-text-dimmed: #6e6f75;
+
+  --ui-primary: #dca006;
+  --ui-secondary: #a0673e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.dark body {
+  background-color: #0f1014;
+  background-image: radial-gradient(circle, #23262f 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Clean editorial Markdown prose aligned with Obsidian & Gold */
+.dark .prose {
+  --tw-prose-invert-body: #d4d3d5;
+  --tw-prose-invert-headings: #f4f3f4;
+  --tw-prose-invert-links: #dca006;
+  --tw-prose-invert-bold: #f4f3f4;
+  --tw-prose-invert-quotes: #c4c2c3;
+  --tw-prose-invert-quote-borders: #dca006;
+  --tw-prose-invert-hr: #262933;
+  --tw-prose-invert-code: #f6c945;
+  --tw-prose-invert-pre-bg: #15171d;
+  --tw-prose-invert-th-borders: #2f3340;
+  --tw-prose-invert-td-borders: #22252f;
+}
+
+.prose :where(h1, h2, h3, h4) {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+.dark .prose pre {
+  border: 1px solid #262933;
+  border-radius: 0.75rem;
+}
+
+.dark .prose :not(pre) > code {
+  background-color: #1b1e26;
+  border: 1px solid #2a2d36;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+
+.dark .prose :not(pre) > code::before,
+.dark .prose :not(pre) > code::after {
+  content: none;
+}
