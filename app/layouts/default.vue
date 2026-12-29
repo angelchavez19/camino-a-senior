@@ -2,8 +2,8 @@
 import type { SelectItem } from "@nuxt/ui";
 import type { LocaleT } from "~/types";
 
-const githubRepository: string =
-  "https://github.com/angelchavez19/camino-a-senior";
+const githubRepository = "https://github.com/angelchavez19/camino-a-senior";
+const portfolioUrl = "https://angelchavez.dev";
 
 const year = new Date().getFullYear();
 
@@ -42,16 +42,17 @@ defineShortcuts({
     window.open(githubRepository, "_blank");
   },
 });
-
-useSeoMeta({
-  title: "Camino a Senior",
-});
 </script>
 
 <template>
   <UHeader :to="$localePath('/')" mode="drawer">
     <template #title>
-      <h1>Camino a Senior</h1>
+      <div class="flex items-center gap-2.5">
+        <img src="/favicon.svg" alt="AC logo" class="w-5 h-5" />
+        <span class="font-mono font-bold tracking-tight text-highlighted">
+          Camino a <span class="text-[#DCA006]">Senior</span>
+        </span>
+      </div>
     </template>
 
     <UNavigationMenu :items="items" />
@@ -61,11 +62,22 @@ useSeoMeta({
         :model-value="locale"
         :items="locales"
         icon="i-heroicons-language"
-        @update:model-value="setLocale($event as LocaleT)"
         class="hidden sm:flex"
+        @update:model-value="setLocale($event as LocaleT)"
       />
 
       <UColorModeButton />
+
+      <UTooltip :text="$t('layouts.default.header.portfolio')">
+        <UButton
+          color="neutral"
+          variant="ghost"
+          :to="portfolioUrl"
+          target="_blank"
+          icon="i-lucide-user-round"
+          aria-label="Portfolio"
+        />
+      </UTooltip>
 
       <UTooltip :text="$t('layouts.default.header.github')" :kbds="['.']">
         <UButton
@@ -86,29 +98,41 @@ useSeoMeta({
         v-model="locale"
         :items="locales"
         icon="i-heroicons-language"
-        @update:model-value="setLocale(($event as 'en' | 'es') || 'en')"
         class="mt-4 w-full"
+        @update:model-value="setLocale(($event as 'en' | 'es') || 'en')"
       />
     </template>
   </UHeader>
 
-  <UMain class="flex justify-center px-4">
-    <slot></slot>
+  <UMain class="flex flex-col items-center px-4">
+    <slot />
   </UMain>
 
-  <footer class="border-t border-gray-200 dark:border-gray-800 py-6 mt-12">
+  <footer class="border-t border-(--ui-border) py-8 mt-16">
     <UContainer
-      class="flex flex-col sm:flex-row items-center justify-between gap-4"
+      class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted"
     >
-      <p class="text-gray-500 dark:text-gray-400">
-        © {{ year }} Camino a Senior.
-      </p>
+      <div class="flex items-center gap-2">
+        <img src="/favicon.svg" alt="AC logo" class="w-4 h-4" />
+        <span>
+          © {{ year }} Camino a Senior ·
+          <a
+            :href="portfolioUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#DCA006] hover:underline"
+          >
+            angelchavez.dev
+          </a>
+        </span>
+      </div>
 
       <UButton
+        color="neutral"
         variant="ghost"
         size="sm"
         icon="i-simple-icons-github"
-        to="https://github.com/your-org/your-repo"
+        :to="githubRepository"
         target="_blank"
       >
         {{ $t("layouts.default.footer.contribute") }}
