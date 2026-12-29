@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="Design Patterns Taxonomy: Creational, Structural, and Behavioral">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="960" height="460" rx="18" fill="#0F1014"/>
+  <rect width="960" height="460" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="458" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="480" y="54" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#DCA006" letter-spacing="2">GANG OF FOUR · 23 PATTERNS</text>
+  <text x="480" y="90" text-anchor="middle" class="mono" font-size="28" font-weight="700" fill="#F4F3F4">Design Patterns Roadmap</text>
+
+  <!-- Connector lines -->
+  <line x1="480" y1="108" x2="480" y2="132" stroke="#353946" stroke-width="2"/>
+  <line x1="170" y1="132" x2="790" y2="132" stroke="#353946" stroke-width="2"/>
+  <line x1="170" y1="132" x2="170" y2="156" stroke="#DCA006" stroke-width="2"/>
+  <line x1="480" y1="132" x2="480" y2="156" stroke="#10B981" stroke-width="2"/>
+  <line x1="790" y1="132" x2="790" y2="156" stroke="#A0673E" stroke-width="2"/>
+
+  <!-- Card 1: Creational -->
+  <g transform="translate(40, 156)">
+    <rect width="260" height="264" rx="14" fill="#15171D" stroke="#DCA006" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect width="260" height="4" rx="2" fill="#DCA006"/>
+    <text x="20" y="34" class="mono" font-size="12" font-weight="700" fill="#DCA006">01 · CREATIONAL (5)</text>
+    <text x="20" y="55" class="sans" font-size="12.5" fill="#98979A">How objects are instantiated</text>
+    <line x1="20" y1="68" x2="240" y2="68" stroke="#242731"/>
+    <g class="mono" font-size="13" fill="#ECEBEC">
+      <text x="24" y="96">· Singleton</text>
+      <text x="24" y="126">· Factory Method</text>
+      <text x="24" y="156">· Abstract Factory</text>
+      <text x="24" y="186">· Builder</text>
+      <text x="24" y="216">· Prototype</text>
+    </g>
+    <rect x="20" y="232" width="110" height="20" rx="6" fill="#DCA006" fill-opacity="0.14"/>
+    <text x="75" y="246" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#DCA006">PHASE 1 · LIVE</text>
+  </g>
+
+  <!-- Card 2: Structural -->
+  <g transform="translate(350, 156)">
+    <rect width="260" height="264" rx="14" fill="#15171D" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect width="260" height="4" rx="2" fill="#10B981"/>
+    <text x="20" y="34" class="mono" font-size="12" font-weight="700" fill="#10B981">02 · STRUCTURAL (7)</text>
+    <text x="20" y="55" class="sans" font-size="12.5" fill="#98979A">How objects are composed</text>
+    <line x1="20" y1="68" x2="240" y2="68" stroke="#242731"/>
+    <g class="mono" font-size="13" fill="#C4C2C3">
+      <text x="24" y="96">· Adapter</text>
+      <text x="24" y="122">· Bridge</text>
+      <text x="24" y="148">· Composite</text>
+      <text x="24" y="174">· Decorator</text>
+      <text x="24" y="200">· Facade</text>
+      <text x="24" y="226">· Flyweight · Proxy</text>
+    </g>
+  </g>
+
+  <!-- Card 3: Behavioral -->
+  <g transform="translate(660, 156)">
+    <rect width="260" height="264" rx="14" fill="#15171D" stroke="#A0673E" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect width="260" height="4" rx="2" fill="#A0673E"/>
+    <text x="20" y="34" class="mono" font-size="12" font-weight="700" fill="#A0673E">03 · BEHAVIORAL (11)</text>
+    <text x="20" y="55" class="sans" font-size="12.5" fill="#98979A">How objects communicate</text>
+    <line x1="20" y1="68" x2="240" y2="68" stroke="#242731"/>
+    <g class="mono" font-size="12.5" fill="#C4C2C3">
+      <text x="24" y="94">· Chain of Resp.</text>
+      <text x="24" y="118">· Command · Iterator</text>
+      <text x="24" y="142">· Mediator · Memento</text>
+      <text x="24" y="166">· Observer · State</text>
+      <text x="24" y="190">· Strategy</text>
+      <text x="24" y="214">· Template · Visitor</text>
+      <text x="24" y="238">· Interpreter</text>
+    </g>
+  </g>
+</svg>

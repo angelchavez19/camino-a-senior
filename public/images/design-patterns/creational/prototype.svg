@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Prototype Pattern Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DCA006"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
+  <rect width="960" height="420" rx="18" fill="#0F1014"/>
+  <rect width="960" height="420" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="418" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <text x="44" y="44" class="mono" font-size="12" font-weight="700" fill="#DCA006">CREATIONAL PATTERN · 05</text>
+  <text x="44" y="74" class="mono" font-size="25" font-weight="700" fill="#F4F3F4">Prototype</text>
+
+  <!-- Base Prototype -->
+  <g transform="translate(56, 128)">
+    <rect width="310" height="218" rx="14" fill="#15171D" stroke="#DCA006" stroke-width="2"/>
+    <text x="155" y="34" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#DCA006">DocumentTemplate</text>
+    <line x1="16" y1="48" x2="294" y2="48" stroke="#262933"/>
+    <text x="22" y="78" class="mono" font-size="12" fill="#ECEBEC">layout: "A4-certificate"</text>
+    <text x="22" y="104" class="mono" font-size="12" fill="#ECEBEC">styles: { font, margins }</text>
+    <text x="22" y="130" class="mono" font-size="12" fill="#ECEBEC">blocks: [header, seal]</text>
+    <line x1="16" y1="152" x2="294" y2="152" stroke="#262933"/>
+    <text x="22" y="186" class="mono" font-size="13" font-weight="700" fill="#10B981">+ clone(): DocumentTemplate</text>
+  </g>
+
+  <!-- Clone arrows -->
+  <path d="M 366 205 L 552 162" stroke="#DCA006" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 366 258 L 552 302" stroke="#DCA006" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="458" y="164" text-anchor="middle" class="mono" font-size="11.5" fill="#DCA006">clone()</text>
+  <text x="458" y="302" text-anchor="middle" class="mono" font-size="11.5" fill="#DCA006">clone()</text>
+
+  <!-- Clones -->
+  <g transform="translate(566, 110)">
+    <rect width="338" height="108" rx="12" fill="#15171D" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="20" y="32" class="mono" font-size="13" font-weight="700" fill="#10B981">Clone A (independent copy)</text>
+    <text x="20" y="60" class="mono" font-size="12" fill="#C4C2C3">recipient: "Ana Torres"</text>
+    <text x="20" y="84" class="mono" font-size="11.5" fill="#98979A">mutating blocks does NOT affect base</text>
+  </g>
+
+  <g transform="translate(566, 248)">
+    <rect width="338" height="108" rx="12" fill="#15171D" stroke="#A0673E" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="20" y="32" class="mono" font-size="13" font-weight="700" fill="#A0673E">Clone B (independent copy)</text>
+    <text x="20" y="60" class="mono" font-size="12" fill="#C4C2C3">recipient: "Carlos Méndez"</text>
+    <text x="20" y="84" class="mono" font-size="11.5" fill="#98979A">deep copy prevents shared-state bugs</text>
+  </g>
+</svg>
