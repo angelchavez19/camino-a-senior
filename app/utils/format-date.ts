@@ -22,7 +22,7 @@ const options: OptionsMap = {
 
 export const formatDate = (date: Date | string, locale: LocaleT): string => {
   const option = options[locale];
-  const normalizeDate = date instanceof String ? new Date(date) : date;
+  const normalizedDate = typeof date === "string" ? new Date(date) : date;
 
-  return format(normalizeDate, option.formatString, { locale: option.locale });
+  return format(normalizedDate, option.formatString, { locale: option.locale });
 };

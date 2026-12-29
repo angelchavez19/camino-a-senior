@@ -1,34 +1,24 @@
 <script setup lang="ts">
-import type { ContentCollectionItem } from "@nuxt/content";
-
 const route = useRoute();
-const { locale } = useI18n();
-const post = ref<ContentCollectionItem | null>();
+const { locale, t } = useI18n();
 
-const loadPost = async () => {
-  const slugParam = route.params.slug;
-  const result = await getOnePostBySlug(slugParam, locale.value);
+const { data: post } = await useAsyncData(
+  () => `post-${locale.value}-${String(route.params.slug)}`,
+  () => getOnePostBySlug(route.params.slug, locale.value),
+  { watch: [locale, () => route.params.slug] }
+);
 
-  if (!result) {
-    useSeoMeta({
-      title: "Not Found Page",
-      description: "Some description",
-    });
-    post.value = null;
-    return;
-  }
-
-  post.value = result;
-
-  useSeoMeta({
-    title: post.value.title,
-    description: post.value.description,
-  });
-};
-
-onMounted(loadPost);
-
-watch(locale, loadPost);
+useSeoMeta({
+  title: () =>
+    post.value
+      ? `${post.value.title} — Camino a Senior`
+      : `${t("pages.page-not-found.title")} — Camino a Senior`,
+  description: () => post.value?.description || t("seo.description"),
+  ogType: "article",
+  ogTitle: () => post.value?.title || "Camino a Senior",
+  ogDescription: () => post.value?.description || t("seo.description"),
+  ogImage: () => post.value?.image || undefined,
+});
 
 const breadcrumb = computed(() => {
   return getBreadcrumbItems(route.params.slug, locale.value);
@@ -41,10 +31,18 @@ const date = computed(() => {
 </script>
 
 <template>
-  <UPage v-if="post" class="w-full max-w-[1400px] py-8">
-    <UBreadcrumb :items="breadcrumb" />
+  <UPage v-if="post" class="w-full max-w-6xl py-10">
+    <UBreadcrumb :items="breadcrumb" class="mb-4" />
 
-    <UPageHeader :title="post.title" :headline="date" />
+    <UPageHeader
+      :title="post.title"
+      :description="post.description"
+      :headline="date"
+      :ui="{
+        title: 'font-mono tracking-tight',
+        headline: 'font-mono text-[#DCA006]',
+      }"
+    />
 
     <template v-if="post?.body?.toc?.links?.length" #right>
       <UContentToc :links="post.body.toc.links" />
@@ -58,5 +56,5 @@ const date = computed(() => {
     </UPageBody>
   </UPage>
 
-  <PageNotFound v-else-if="post === null" />
+  <PageNotFound v-else />
 </template>
