@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: set this to true or false
+  vue-demi: set this to true or false
+minimumReleaseAgeExclude:
+  - '@iconify-json/lucide@1.2.170'
+  - '@iconify-json/simple-icons@1.2.108'
