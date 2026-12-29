@@ -52,7 +52,7 @@
       "badge": "Track 01 · Fundamentals",
       "title": "Design Patterns from Zero",
       "description": "Start here before diving into SOLID, Hexagonal Architecture, or DDD. Learn creational, structural, and behavioral patterns in order.",
-      "upcoming": "Next up in this track: Decision Guide & Pattern Comparisons (final capstone article)."
+      "upcoming": "Track complete (25 / 25): full GoF catalog covered. Continue with Track 02: Software Architecture Essentials."
     },
     "track2": {
       "badge": "Track 02 · Architecture",

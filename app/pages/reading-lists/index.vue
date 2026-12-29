@@ -56,7 +56,11 @@ useSeoMeta({
             </p>
           </div>
 
-          <UBadge color="primary" variant="subtle" class="font-mono">
+          <UBadge
+            :color="designPatternPosts.length >= 25 ? 'success' : 'primary'"
+            variant="subtle"
+            class="font-mono"
+          >
             {{ designPatternPosts.length }} / 25
           </UBadge>
         </div>
