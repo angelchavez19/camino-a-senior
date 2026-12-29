@@ -1,6 +1,6 @@
 ---
 title: "Strategy: Swap Algorithms at Runtime Without Rigid Conditionals"
-description: "Learn the Strategy behavioral pattern from scratch by building interchangeable shipping calculators (idiomatic functions and classes) in TypeScript, Python, Go, and Java."
+description: "Learn the Strategy pattern from scratch with interchangeable shipping calculators (functions and classes) in TypeScript, Python, Go, and Java."
 date: 2026-12-29
 locale: en
 category: design-patterns

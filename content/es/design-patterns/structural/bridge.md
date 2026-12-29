@@ -1,6 +1,6 @@
 ---
 title: "Bridge: separa dos dimensiones de cambio y evita la explosión de clases"
-description: "Aprende el patrón estructural Bridge desde cero evitando el crecimiento exponencial de subclases en un sistema de reportes y exportadores en TypeScript, Python, Go y Java."
+description: "Aprende el patrón Bridge evitando la explosión de subclases en un sistema de reportes y exportadores con ejemplos en TypeScript, Python, Go y Java."
 date: 2026-12-29
 locale: es
 category: design-patterns

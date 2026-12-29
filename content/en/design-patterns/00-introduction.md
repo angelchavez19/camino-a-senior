@@ -1,6 +1,6 @@
 ---
 title: "Design Patterns from Zero: What They Are, Why They Matter, and How to Study Them"
-description: "Introductory guide to Gang of Four design patterns: core OOP foundations, the three families (creational, structural, behavioral), and how to avoid over-engineering."
+description: "Practical guide to Gang of Four design patterns: OOP fundamentals, the three families (creational, structural, behavioral), and avoiding over-engineering."
 date: 2026-12-29
 locale: en
 category: design-patterns

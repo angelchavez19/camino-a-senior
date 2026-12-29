@@ -1,6 +1,6 @@
 ---
 title: "Prototype: clona objetos existentes sin depender de su construcción original"
-description: "Aprende el patrón Prototype desde cero: diferencia entre shallow copy y deep copy, cuándo conviene clonar plantillas complejas y ejemplos en TypeScript, Python, Go y Java."
+description: "Aprende el patrón Prototype: shallow copy vs deep copy, cuándo clonar plantillas complejas y ejemplos idiomáticos en TypeScript, Python, Go y Java."
 date: 2026-12-29
 locale: es
 category: design-patterns

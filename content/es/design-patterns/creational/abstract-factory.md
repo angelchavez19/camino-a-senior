@@ -1,6 +1,6 @@
 ---
 title: "Abstract Factory: crea familias completas de objetos compatibles entre sí"
-description: "Aprende Abstract Factory desde cero con un caso real de infraestructura Cloud (AWS vs Local) en TypeScript, Python, Go y Java, y en qué se diferencia de Factory Method."
+description: "Aprende Abstract Factory con un caso real de infraestructura Cloud (AWS vs Local) en TypeScript, Python, Go y Java, y su diferencia con Factory Method."
 date: 2026-12-29
 locale: es
 category: design-patterns

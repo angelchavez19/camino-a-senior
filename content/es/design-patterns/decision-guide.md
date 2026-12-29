@@ -1,6 +1,6 @@
 ---
 title: "Guía de Decisión de Patrones de Diseño: comparativas reales y qué aprender después"
-description: "Mapa definitivo para elegir el patrón de diseño correcto según el problema real, resolver las comparativas clásicas de entrevista y dar el salto a SOLID y Arquitectura Hexagonal."
+description: "Guía práctica para elegir el patrón de diseño correcto según el problema real, resolver comparativas clave y saltar a SOLID y Arquitectura Hexagonal."
 date: 2026-12-29
 locale: es
 category: design-patterns

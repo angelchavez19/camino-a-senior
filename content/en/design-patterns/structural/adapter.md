@@ -1,6 +1,6 @@
 ---
 title: "Adapter: Bridge Incompatible Interfaces Without Polluting Your Domain"
-description: "Learn the structural Adapter pattern from scratch by wrapping a third-party payment SDK in TypeScript, Python, Go, and Java, plus its direct link to Hexagonal Architecture."
+description: "Learn the Adapter pattern by wrapping a third-party payment SDK in TypeScript, Python, Go, and Java, plus its direct connection to Hexagonal Architecture."
 date: 2026-12-29
 locale: en
 category: design-patterns

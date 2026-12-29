@@ -1,6 +1,6 @@
 ---
 title: "Interpreter: Evaluate Small Grammars and Rules via an Expression Tree"
-description: "Learn the Interpreter behavioral pattern from scratch by building a safe feature-flag rule engine in TypeScript, Python, Go, and Java—plus when to switch to a real parser."
+description: "Learn the Interpreter pattern by building a safe feature-flag rule engine in TypeScript, Python, Go, and Java—plus when to pick a real parser instead."
 date: 2026-12-29
 locale: en
 category: design-patterns

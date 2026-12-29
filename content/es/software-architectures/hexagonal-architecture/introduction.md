@@ -8,7 +8,7 @@ order: 1
 difficulty: intermediate
 tags: [architecture, hexagonal, ports-and-adapters]
 image: https://res.cloudinary.com/dyb6gvqzx/image/upload/v1760069756/Arquitectura_Hexagonal_fdz4vx.png
-description: La arquitectura hexagonal permite aislar la lógica de negocio de las dependencias externas.
+description: "Introducción práctica a la Arquitectura Hexagonal (Puertos y Adaptadores): aísla la lógica de negocio de frameworks, bases de datos y APIs."
 ---
 
 _Ports and Adapters Architecture_ (_Arquitectura de puertos y adaptadores_), o más conocido como _Hexagonal Architecture_ (_Arquitectura Hexagonal_), es una arquitectura que busca aislar la lógica de negocio de las dependencias externas, ya sea librerias o frameworks e incluso conexiones a base de datos.

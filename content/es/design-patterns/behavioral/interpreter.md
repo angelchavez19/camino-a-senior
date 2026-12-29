@@ -1,6 +1,6 @@
 ---
 title: "Interpreter: evalúa gramáticas y reglas pequeñas mediante un árbol de expresiones"
-description: "Aprende el patrón Interpreter desde cero construyendo un motor ligero de reglas para feature flags en TypeScript, Python, Go y Java (y cuándo cambiar a un parser real)."
+description: "Aprende el patrón Interpreter construyendo un motor ligero de reglas para feature flags en TypeScript, Python, Go y Java (y cuándo usar un parser)."
 date: 2026-12-29
 locale: es
 category: design-patterns

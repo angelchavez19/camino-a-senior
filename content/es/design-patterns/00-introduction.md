@@ -1,6 +1,6 @@
 ---
 title: "Patrones de Diseño desde Cero: qué son, por qué importan y cómo estudiarlos"
-description: "Guía introductoria a los patrones de diseño (GoF): bases OOP necesarias, las tres familias (creacionales, estructurales y de comportamiento) y cuándo evitar la sobre-ingeniería."
+description: "Guía práctica de patrones de diseño (GoF): bases OOP, las tres familias (creacionales, estructurales y comportamiento) y cómo evitar sobre-ingeniería."
 date: 2026-12-29
 locale: es
 category: design-patterns

@@ -1,6 +1,6 @@
 ---
 title: "Chain of Responsibility: Pass Requests Through a Decoupled Handler Pipeline"
-description: "Learn the Chain of Responsibility behavioral pattern from scratch by building an HTTP request pipeline (Auth → Rate Limit → Validation) in TypeScript, Python, Go, and Java."
+description: "Learn Chain of Responsibility from scratch by building an HTTP middleware pipeline (Auth, Rate Limit, Validation) in TypeScript, Python, Go, and Java."
 date: 2026-12-29
 locale: en
 category: design-patterns

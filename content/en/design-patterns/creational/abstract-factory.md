@@ -1,6 +1,6 @@
 ---
 title: "Abstract Factory: Create Complete Families of Compatible Objects"
-description: "Learn Abstract Factory from scratch using a real Cloud Infrastructure scenario (AWS vs Local) in TypeScript, Python, Go, and Java, and how it differs from Factory Method."
+description: "Learn Abstract Factory using a real Cloud Infrastructure example (AWS vs Local) in TypeScript, Python, Go, and Java—plus how it differs from Factory Method."
 date: 2026-12-29
 locale: en
 category: design-patterns

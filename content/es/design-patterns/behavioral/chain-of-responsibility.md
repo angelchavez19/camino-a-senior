@@ -1,6 +1,6 @@
 ---
 title: "Chain of Responsibility: pasa peticiones por una cadena de filtros desacoplados"
-description: "Aprende el patrón de comportamiento Chain of Responsibility desde cero construyendo un pipeline HTTP (Auth → Rate Limit → Validación) en TypeScript, Python, Go y Java."
+description: "Aprende Chain of Responsibility desde cero creando un pipeline HTTP (Auth, Rate Limit, Validación) en TypeScript, Python, Go y Java."
 date: 2026-12-29
 locale: es
 category: design-patterns

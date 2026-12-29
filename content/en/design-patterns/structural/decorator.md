@@ -1,6 +1,6 @@
 ---
 title: "Decorator: Stack Behaviors Dynamically Without Inheritance Explosion"
-description: "Learn the structural Decorator pattern from scratch by layering caching and logging around a repository without modifying it, in TypeScript, Python, Go, and Java."
+description: "Learn the Decorator pattern by layering caching and logging around a repository without modifying it, with examples in TypeScript, Python, Go, and Java."
 date: 2026-12-29
 locale: en
 category: design-patterns

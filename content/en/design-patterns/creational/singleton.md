@@ -1,6 +1,6 @@
 ---
 title: "Singleton: One Global Instance (and Why to Use It Carefully)"
-description: "Learn the creational Singleton pattern from scratch with thread-safe TypeScript, Python, Go, and Java examples, testing pitfalls, and why Dependency Injection is often better."
+description: "Learn the Singleton pattern with thread-safe TypeScript, Python, Go, and Java examples, testing pitfalls, and why Dependency Injection is often better."
 date: 2026-12-29
 locale: en
 category: design-patterns

@@ -1,6 +1,6 @@
 ---
 title: "Singleton: una única instancia global (y por qué usarlo con cuidado)"
-description: "Aprende el patrón creacional Singleton desde cero con ejemplos thread-safe en TypeScript, Python, Go y Java, sus riesgos en testing y cuándo preferir Inyección de Dependencias."
+description: "Aprende el patrón Singleton con ejemplos thread-safe en TypeScript, Python, Go y Java, riesgos en testing y cuándo preferir Inyección de Dependencias."
 date: 2026-12-29
 locale: es
 category: design-patterns

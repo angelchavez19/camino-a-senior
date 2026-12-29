@@ -1,6 +1,6 @@
 ---
 title: "Design Patterns Decision Guide: Real-World Comparisons and What to Learn Next"
-description: "A practical reference for picking the right design pattern from real code friction, resolving classic look-alike comparisons, and bridging into SOLID and Hexagonal Architecture."
+description: "Practical guide to picking the right design pattern from real friction, comparing look-alike patterns, and bridging into SOLID and Hexagonal Architecture."
 date: 2026-12-29
 locale: en
 category: design-patterns

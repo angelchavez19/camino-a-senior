@@ -8,7 +8,7 @@ order: 1
 difficulty: intermediate
 tags: [architecture, hexagonal, ports-and-adapters]
 image: https://res.cloudinary.com/dyb6gvqzx/image/upload/v1760069756/Arquitectura_Hexagonal_fdz4vx.png
-description: The hexagonal architecture aims to isolate business logic from external dependencies.
+description: "Practical introduction to Hexagonal Architecture (Ports and Adapters): isolate domain logic from databases, frameworks, and external APIs."
 ---
 
 _Ports and Adapters Architecture_, also known as _Hexagonal Architecture_, is a software architecture pattern that aims to isolate the business logic from external dependencies, such as libraries, frameworks, or even database connections.

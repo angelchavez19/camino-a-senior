@@ -1,6 +1,6 @@
 ---
 title: "Prototype: Clone Existing Objects Without Depending on Original Construction"
-description: "Learn the Prototype pattern from scratch: shallow vs deep copy pitfalls, when cloning complex templates pays off, and idiomatic examples in TypeScript, Python, Go, and Java."
+description: "Learn the Prototype pattern from scratch: shallow vs deep copy pitfalls, cloning complex templates, and idiomatic examples in TypeScript, Python, Go, and Java."
 date: 2026-12-29
 locale: en
 category: design-patterns

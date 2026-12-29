@@ -1,6 +1,6 @@
 ---
 title: "Adapter: conecta interfaces incompatibles sin contaminar tu dominio"
-description: "Aprende el patrón estructural Adapter desde cero envolviendo una pasarela de pagos externa en TypeScript, Python, Go y Java, y su relación directa con Arquitectura Hexagonal."
+description: "Aprende el patrón Adapter envolviendo una pasarela de pagos externa en TypeScript, Python, Go y Java, y su conexión directa con Arquitectura Hexagonal."
 date: 2026-12-29
 locale: es
 category: design-patterns
