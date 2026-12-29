@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Flyweight Pattern Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <style>.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }</style>
+  </defs>
+  <rect width="960" height="420" rx="18" fill="#0F1014"/>
+  <rect width="960" height="420" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="418" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <text x="44" y="44" class="mono" font-size="12" font-weight="700" fill="#10B981">STRUCTURAL PATTERN · 11</text>
+  <text x="44" y="74" class="mono" font-size="25" font-weight="700" fill="#F4F3F4">Flyweight</text>
+
+  <!-- Extrinsic contexts (many tiny instances) -->
+  <g transform="translate(52, 112)">
+    <rect width="276" height="62" rx="10" fill="#15171D" stroke="#2A2D36" stroke-width="1.5"/>
+    <text x="18" y="27" class="mono" font-size="12.5" font-weight="700" fill="#F4F3F4">MapPin #1  (extrinsic)</text>
+    <text x="18" y="48" class="mono" font-size="11.5" fill="#98979A">lat: -8.11, lng: -79.02 → style*</text>
+  </g>
+  <g transform="translate(52, 192)">
+    <rect width="276" height="62" rx="10" fill="#15171D" stroke="#2A2D36" stroke-width="1.5"/>
+    <text x="18" y="27" class="mono" font-size="12.5" font-weight="700" fill="#F4F3F4">MapPin #2  (extrinsic)</text>
+    <text x="18" y="48" class="mono" font-size="11.5" fill="#98979A">lat: -12.04, lng: -77.04 → style*</text>
+  </g>
+  <g transform="translate(52, 272)">
+    <rect width="276" height="62" rx="10" fill="#15171D" stroke="#2A2D36" stroke-width="1.5"/>
+    <text x="18" y="27" class="mono" font-size="12.5" font-weight="700" fill="#F4F3F4">MapPin #100,000  (extrinsic)</text>
+    <text x="18" y="48" class="mono" font-size="11.5" fill="#98979A">lat: -7.16, lng: -78.51 → style*</text>
+  </g>
+
+  <!-- Shared Flyweight Pool -->
+  <g transform="translate(476, 118)">
+    <rect width="432" height="216" rx="14" fill="#15171D" stroke="#DCA006" stroke-width="2"/>
+    <text x="216" y="34" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#DCA006">MarkerStyleFactory (Shared Pool)</text>
+    <line x1="20" y1="48" x2="412" y2="48" stroke="#262933"/>
+
+    <rect x="24" y="68" width="384" height="56" rx="8" fill="#0F1014" stroke="#10B981" stroke-opacity="0.6"/>
+    <text x="40" y="92" class="mono" font-size="12.5" font-weight="700" fill="#10B981">Flyweight: "hotel-gold"</text>
+    <text x="40" y="112" class="mono" font-size="11" fill="#98979A">iconSvg (40 KB) · color · shadow  [immutable]</text>
+
+    <rect x="24" y="140" width="384" height="56" rx="8" fill="#0F1014" stroke="#A0673E" stroke-opacity="0.6"/>
+    <text x="40" y="164" class="mono" font-size="12.5" font-weight="700" fill="#A0673E">Flyweight: "cafe-copper"</text>
+    <text x="40" y="184" class="mono" font-size="11" fill="#98979A">iconSvg (38 KB) · color · shadow  [immutable]</text>
+  </g>
+
+  <path d="M 328 143 L 494 206" stroke="#10B981" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 328 223 L 494 218" stroke="#10B981" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 328 303 L 494 230" stroke="#10B981" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="480" y="388" text-anchor="middle" class="mono" font-size="12" fill="#98979A">100,000 pins share 2 immutable Flyweights in RAM instead of duplicating 4 GB of SVG/textures.</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Proxy Pattern Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DCA006"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <style>.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }</style>
+  </defs>
+  <rect width="960" height="420" rx="18" fill="#0F1014"/>
+  <rect width="960" height="420" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="418" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <text x="44" y="44" class="mono" font-size="12" font-weight="700" fill="#10B981">STRUCTURAL PATTERN · 12</text>
+  <text x="44" y="74" class="mono" font-size="25" font-weight="700" fill="#F4F3F4">Proxy</text>
+
+  <!-- Client -->
+  <g transform="translate(48, 152)">
+    <rect width="194" height="106" rx="12" fill="#15171D" stroke="#2A2D36" stroke-width="1.5"/>
+    <text x="97" y="42" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#F4F3F4">Client</text>
+    <text x="97" y="70" text-anchor="middle" class="mono" font-size="11.5" fill="#98979A">calls FileVault</text>
+    <text x="97" y="88" text-anchor="middle" class="mono" font-size="11.5" fill="#10B981">download(user, id)</text>
+  </g>
+
+  <line x1="242" y1="205" x2="312" y2="205" stroke="#DCA006" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Proxy -->
+  <g transform="translate(320, 122)">
+    <rect width="310" height="168" rx="14" fill="#15171D" stroke="#DCA006" stroke-width="2"/>
+    <text x="155" y="28" text-anchor="middle" class="mono" font-size="11" fill="#A0673E">&lt;&lt;Protection + Cache Proxy&gt;&gt;</text>
+    <text x="155" y="50" text-anchor="middle" class="mono" font-size="14.5" font-weight="700" fill="#DCA006">ProtectedFileVaultProxy</text>
+    <line x1="18" y1="64" x2="292" y2="64" stroke="#262933"/>
+    <text x="22" y="90" class="mono" font-size="12" fill="#10B981">1. Check RBAC permissions</text>
+    <text x="22" y="116" class="mono" font-size="12" fill="#ECEBEC">2. Check rate limit / cache</text>
+    <text x="22" y="142" class="mono" font-size="12" fill="#C4C2C3">3. Delegate only if allowed</text>
+  </g>
+
+  <line x1="630" y1="205" x2="700" y2="205" stroke="#DCA006" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Real Subject -->
+  <g transform="translate(708, 152)">
+    <rect width="204" height="106" rx="12" fill="#15171D" stroke="#10B981" stroke-width="1.8"/>
+    <text x="102" y="42" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#10B981">S3FileVault</text>
+    <text x="102" y="70" text-anchor="middle" class="mono" font-size="11.5" fill="#C4C2C3">Real Subject</text>
+    <text x="102" y="88" text-anchor="middle" class="mono" font-size="11" fill="#98979A">expensive I/O</text>
+  </g>
+
+  <text x="480" y="382" text-anchor="middle" class="mono" font-size="12" fill="#98979A">Same interface as the real service, acting as a gatekeeper (auth, lazy-init, caching, rate limit).</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Facade Pattern Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DCA006"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <style>.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }</style>
+  </defs>
+  <rect width="960" height="420" rx="18" fill="#0F1014"/>
+  <rect width="960" height="420" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="418" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <text x="44" y="44" class="mono" font-size="12" font-weight="700" fill="#10B981">STRUCTURAL PATTERN · 10</text>
+  <text x="44" y="74" class="mono" font-size="25" font-weight="700" fill="#F4F3F4">Facade</text>
+
+  <!-- Client -->
+  <g transform="translate(48, 166)">
+    <rect width="186" height="92" rx="12" fill="#15171D" stroke="#2A2D36" stroke-width="1.5"/>
+    <text x="93" y="40" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#F4F3F4">HTTP Controller</text>
+    <text x="93" y="66" text-anchor="middle" class="mono" font-size="11.5" fill="#10B981">1 simple call</text>
+  </g>
+
+  <line x1="234" y1="212" x2="296" y2="212" stroke="#DCA006" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Facade -->
+  <g transform="translate(304, 146)">
+    <rect width="260" height="132" rx="14" fill="#15171D" stroke="#DCA006" stroke-width="2"/>
+    <text x="130" y="34" text-anchor="middle" class="mono" font-size="11" fill="#A0673E">&lt;&lt;Facade&gt;&gt;</text>
+    <text x="130" y="58" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#DCA006">CheckoutFacade</text>
+    <line x1="18" y1="72" x2="242" y2="72" stroke="#262933"/>
+    <text x="130" y="104" text-anchor="middle" class="mono" font-size="12.5" fill="#ECEBEC">+ placeOrder(dto)</text>
+  </g>
+
+  <!-- Subsystems -->
+  <g transform="translate(656, 92)">
+    <rect width="256" height="54" rx="10" fill="#15171D" stroke="#2A2D36" stroke-width="1.5"/>
+    <text x="128" y="32" text-anchor="middle" class="mono" font-size="13" fill="#C4C2C3">InventoryService</text>
+  </g>
+  <g transform="translate(656, 162)">
+    <rect width="256" height="54" rx="10" fill="#15171D" stroke="#2A2D36" stroke-width="1.5"/>
+    <text x="128" y="32" text-anchor="middle" class="mono" font-size="13" fill="#C4C2C3">PaymentGateway</text>
+  </g>
+  <g transform="translate(656, 232)">
+    <rect width="256" height="54" rx="10" fill="#15171D" stroke="#2A2D36" stroke-width="1.5"/>
+    <text x="128" y="32" text-anchor="middle" class="mono" font-size="13" fill="#C4C2C3">InvoiceGenerator</text>
+  </g>
+  <g transform="translate(656, 302)">
+    <rect width="256" height="54" rx="10" fill="#15171D" stroke="#2A2D36" stroke-width="1.5"/>
+    <text x="128" y="32" text-anchor="middle" class="mono" font-size="13" fill="#C4C2C3">EmailNotificationService</text>
+  </g>
+
+  <path d="M 564 190 L 650 119" stroke="#DCA006" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 564 205 L 650 189" stroke="#DCA006" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 564 220 L 650 259" stroke="#DCA006" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 564 236 L 650 329" stroke="#DCA006" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="480" y="394" text-anchor="middle" class="mono" font-size="12" fill="#98979A">Provides a clean entry point over a complex multi-service subsystem without hiding it completely.</text>
+</svg>
