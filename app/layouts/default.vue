@@ -47,9 +47,9 @@ defineShortcuts({
 <template>
   <UHeader :to="$localePath('/')" mode="drawer">
     <template #title>
-      <div class="flex items-center gap-2.5">
-        <img src="/favicon.svg" alt="AC logo" class="w-5 h-5" />
-        <span class="font-mono font-bold tracking-tight text-highlighted">
+      <div class="flex items-center gap-2 min-w-0">
+        <img src="/favicon.svg" alt="AC logo" class="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0" />
+        <span class="font-mono font-bold tracking-tight text-highlighted whitespace-nowrap truncate">
           Camino a <span class="text-[#DCA006]">Senior</span>
         </span>
       </div>
@@ -76,6 +76,7 @@ defineShortcuts({
           target="_blank"
           icon="i-lucide-user-round"
           aria-label="Portfolio"
+          class="hidden sm:inline-flex"
         />
       </UTooltip>
 
@@ -87,6 +88,7 @@ defineShortcuts({
           target="_blank"
           icon="i-simple-icons-github"
           aria-label="GitHub"
+          class="hidden sm:inline-flex"
         />
       </UTooltip>
     </template>
@@ -94,17 +96,43 @@ defineShortcuts({
     <template #body>
       <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
 
-      <USelect
-        v-model="locale"
-        :items="locales"
-        icon="i-heroicons-language"
-        class="mt-4 w-full"
-        @update:model-value="setLocale(($event as 'en' | 'es') || 'en')"
-      />
+      <div class="mt-4 pt-4 border-t border-(--ui-border) flex flex-col gap-3">
+        <USelect
+          v-model="locale"
+          :items="locales"
+          icon="i-heroicons-language"
+          class="w-full"
+          @update:model-value="setLocale(($event as 'en' | 'es') || 'en')"
+        />
+
+        <div class="grid grid-cols-2 gap-2">
+          <UButton
+            color="neutral"
+            variant="outline"
+            :to="portfolioUrl"
+            target="_blank"
+            icon="i-lucide-user-round"
+            class="justify-center font-mono text-xs"
+          >
+            Portfolio
+          </UButton>
+
+          <UButton
+            color="neutral"
+            variant="outline"
+            :to="githubRepository"
+            target="_blank"
+            icon="i-simple-icons-github"
+            class="justify-center font-mono text-xs"
+          >
+            GitHub
+          </UButton>
+        </div>
+      </div>
     </template>
   </UHeader>
 
-  <UMain class="flex flex-col items-center px-4">
+  <UMain class="w-full min-w-0 flex flex-col items-center px-4 sm:px-6 overflow-x-clip">
     <slot />
   </UMain>
 
@@ -113,7 +141,7 @@ defineShortcuts({
       class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted"
     >
       <div class="flex items-center gap-2">
-        <img src="/favicon.svg" alt="AC logo" class="w-4 h-4" />
+        <img src="/favicon.svg" alt="AC logo" class="w-4 h-4 shrink-0" />
         <span>
           © {{ year }} Camino a Senior ·
           <a

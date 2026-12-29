@@ -152,7 +152,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UPage class="w-full max-w-5xl py-10">
+  <UPage class="w-full min-w-0 max-w-5xl py-8 sm:py-10">
     <UPageHeader
       :title="$t('navigation.reading-lists')"
       :description="$t('readingLists.pageDescription')"
@@ -226,28 +226,28 @@ useSeoMeta({
       </UButton>
     </div>
 
-    <div v-else class="flex flex-col gap-5">
+    <div v-else class="flex flex-col gap-4 sm:gap-5 min-w-0">
       <!-- Track 1: Design Patterns from Zero -->
       <UCollapsible
         v-if="filteredDesignPatternPosts.length > 0"
         :open="isTrackOpen('track1')"
         :unmount-on-hide="false"
-        class="rounded-2xl bg-(--ui-bg-elevated) border border-(--ui-border) hover:border-[#DCA006]/45 transition-colors overflow-hidden"
+        class="w-full min-w-0 rounded-2xl bg-(--ui-bg-elevated) border border-(--ui-border) hover:border-[#DCA006]/45 transition-colors overflow-hidden"
         @update:open="(val) => setTrackOpen('track1', val)"
       >
         <template #default="{ open }">
           <button
             type="button"
-            class="w-full text-left p-5 sm:p-7 flex flex-wrap items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+            class="w-full min-w-0 text-left p-4 sm:p-7 flex flex-col sm:flex-row sm:items-start justify-between gap-3.5 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
           >
             <div class="min-w-0 flex-1">
               <span class="font-mono text-xs uppercase tracking-wider text-[#DCA006]">
                 {{ $t("readingLists.track1.badge") }}
               </span>
-              <h2 class="mt-1 font-mono font-bold text-lg sm:text-xl text-highlighted">
+              <h2 class="mt-1 font-mono font-bold text-base sm:text-xl text-highlighted break-words">
                 {{ $t("readingLists.track1.title") }}
               </h2>
-              <p class="mt-1 text-sm text-muted max-w-2xl">
+              <p class="mt-1 text-xs sm:text-sm text-muted max-w-2xl break-words">
                 {{ $t("readingLists.track1.description") }}
               </p>
 
@@ -256,15 +256,15 @@ useSeoMeta({
                 <span
                   v-for="section in designPatternSections"
                   :key="section.key"
-                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-(--ui-bg) border border-(--ui-border-muted) font-mono text-[11px] text-muted"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-(--ui-bg) border border-(--ui-border-muted) font-mono text-[11px] text-muted max-w-full"
                 >
-                  <span class="text-[#A0673E]">{{ section.rangeLabel }}</span>
-                  <span>{{ getSubcategoryTitle(section.key) }}</span>
+                  <span class="text-[#A0673E] shrink-0">{{ section.rangeLabel }}</span>
+                  <span class="truncate">{{ getSubcategoryTitle(section.key) }}</span>
                 </span>
               </div>
             </div>
 
-            <div class="flex items-center gap-2.5 shrink-0 self-center">
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-(--ui-border-muted) w-full sm:w-auto">
               <UBadge
                 :color="allDesignPatternPosts.length >= 25 ? 'success' : 'primary'"
                 variant="subtle"
@@ -289,22 +289,22 @@ useSeoMeta({
         </template>
 
         <template #content>
-          <div class="px-5 sm:px-7 pb-6 pt-3 border-t border-(--ui-border) flex flex-col gap-3">
+          <div class="px-4 sm:px-7 pb-5 sm:pb-6 pt-3 border-t border-(--ui-border) flex flex-col gap-3 min-w-0">
             <!-- Collapsible sub-blocks preserving 00-24 order -->
             <UCollapsible
               v-for="section in designPatternSections"
               :key="section.key"
               :open="isSectionOpen(section.key)"
               :unmount-on-hide="false"
-              class="rounded-xl bg-(--ui-bg) border border-(--ui-border-muted) hover:border-[#DCA006]/40 transition-colors overflow-hidden"
+              class="w-full min-w-0 rounded-xl bg-(--ui-bg) border border-(--ui-border-muted) hover:border-[#DCA006]/40 transition-colors overflow-hidden"
               @update:open="(val) => setSectionOpen(section.key, val)"
             >
               <template #default="{ open: sectionOpen }">
                 <button
                   type="button"
-                  class="w-full text-left px-4 py-3 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+                  class="w-full min-w-0 text-left px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
                 >
-                  <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                     <span class="px-2 py-0.5 rounded-md bg-[#DCA006]/12 border border-[#DCA006]/30 font-mono text-[11px] font-bold text-[#DCA006] shrink-0">
                       {{ section.rangeLabel }}
                     </span>
@@ -327,17 +327,17 @@ useSeoMeta({
               </template>
 
               <template #content>
-                <ol class="flex flex-col gap-2 px-3.5 pb-3.5 pt-2 border-t border-(--ui-border-muted)">
-                  <li v-for="article in section.posts" :key="article.id">
+                <ol class="flex flex-col gap-2 px-3 sm:px-3.5 pb-3.5 pt-2 border-t border-(--ui-border-muted) min-w-0">
+                  <li v-for="article in section.posts" :key="article.id" class="min-w-0">
                     <NuxtLink
                       :to="localePath(`/articles${stripLocaleFromPath(article.path)}`)"
-                      class="group flex items-center justify-between gap-4 px-3.5 py-2.5 rounded-xl bg-(--ui-bg-elevated) border border-(--ui-border-muted) hover:border-[#DCA006]/60 transition-colors"
+                      class="group flex items-center justify-between gap-3 px-3 sm:px-3.5 py-2.5 rounded-xl bg-(--ui-bg-elevated) border border-(--ui-border-muted) hover:border-[#DCA006]/60 transition-colors min-w-0"
                     >
-                      <div class="flex items-center gap-3 min-w-0">
+                      <div class="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                         <span class="flex shrink-0 items-center justify-center w-7 h-7 rounded-lg bg-[#DCA006]/12 border border-[#DCA006]/30 font-mono text-xs font-bold text-[#DCA006]">
                           {{ String(article.order ?? 0).padStart(2, "0") }}
                         </span>
-                        <p class="font-mono font-semibold text-xs sm:text-sm text-highlighted group-hover:text-[#DCA006] truncate transition-colors">
+                        <p class="font-mono font-semibold text-xs sm:text-sm text-highlighted group-hover:text-[#DCA006] line-clamp-2 sm:truncate break-words transition-colors">
                           {{ article.title }}
                         </p>
                       </div>
@@ -352,7 +352,7 @@ useSeoMeta({
               </template>
             </UCollapsible>
 
-            <div class="mt-2 px-4 py-3 rounded-xl border border-dashed border-(--ui-border) font-mono text-xs text-muted">
+            <div class="mt-2 px-4 py-3 rounded-xl border border-dashed border-(--ui-border) font-mono text-xs text-muted break-words">
               {{ $t("readingLists.track1.upcoming") }}
             </div>
           </div>
@@ -364,27 +364,27 @@ useSeoMeta({
         v-if="architecturePosts.length > 0"
         :open="isTrackOpen('track2')"
         :unmount-on-hide="false"
-        class="rounded-2xl bg-(--ui-bg-elevated) border border-(--ui-border) hover:border-[#A0673E]/55 transition-colors overflow-hidden"
+        class="w-full min-w-0 rounded-2xl bg-(--ui-bg-elevated) border border-(--ui-border) hover:border-[#A0673E]/55 transition-colors overflow-hidden"
         @update:open="(val) => setTrackOpen('track2', val)"
       >
         <template #default="{ open }">
           <button
             type="button"
-            class="w-full text-left p-5 sm:p-7 flex flex-wrap items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+            class="w-full min-w-0 text-left p-4 sm:p-7 flex flex-col sm:flex-row sm:items-start justify-between gap-3.5 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
           >
             <div class="min-w-0 flex-1">
               <span class="font-mono text-xs uppercase tracking-wider text-[#A0673E]">
                 {{ $t("readingLists.track2.badge") }}
               </span>
-              <h2 class="mt-1 font-mono font-bold text-lg sm:text-xl text-highlighted">
+              <h2 class="mt-1 font-mono font-bold text-base sm:text-xl text-highlighted break-words">
                 {{ $t("readingLists.track2.title") }}
               </h2>
-              <p class="mt-1 text-sm text-muted max-w-2xl">
+              <p class="mt-1 text-xs sm:text-sm text-muted max-w-2xl break-words">
                 {{ $t("readingLists.track2.description") }}
               </p>
             </div>
 
-            <div class="flex items-center gap-2.5 shrink-0 self-center">
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-(--ui-border-muted) w-full sm:w-auto">
               <UBadge color="neutral" variant="subtle" class="font-mono">
                 {{ architecturePosts.length }} {{ $t("topics.articlesCount") }}
               </UBadge>
@@ -400,14 +400,14 @@ useSeoMeta({
         </template>
 
         <template #content>
-          <div class="px-5 sm:px-7 pb-6 pt-3 border-t border-(--ui-border)">
-            <ol class="flex flex-col gap-2.5">
-              <li v-for="article in architecturePosts" :key="article.id">
+          <div class="px-4 sm:px-7 pb-5 sm:pb-6 pt-3 border-t border-(--ui-border) min-w-0">
+            <ol class="flex flex-col gap-2.5 min-w-0">
+              <li v-for="article in architecturePosts" :key="article.id" class="min-w-0">
                 <NuxtLink
                   :to="localePath(`/articles${stripLocaleFromPath(article.path)}`)"
-                  class="group flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-(--ui-bg) border border-(--ui-border-muted) hover:border-[#DCA006]/60 transition-colors"
+                  class="group flex items-center justify-between gap-3 px-3.5 sm:px-4 py-3 rounded-xl bg-(--ui-bg) border border-(--ui-border-muted) hover:border-[#DCA006]/60 transition-colors min-w-0"
                 >
-                  <span class="font-mono font-semibold text-sm text-highlighted group-hover:text-[#DCA006] transition-colors">
+                  <span class="font-mono font-semibold text-xs sm:text-sm text-highlighted group-hover:text-[#DCA006] line-clamp-2 sm:truncate break-words transition-colors">
                     {{ article.title }}
                   </span>
                   <UIcon

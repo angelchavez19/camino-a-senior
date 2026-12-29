@@ -235,8 +235,8 @@ useHead(() => ({
 
 <template>
   <!-- Single Article View -->
-  <UPage v-if="post" class="w-full max-w-6xl py-10">
-    <UBreadcrumb :items="breadcrumb" class="mb-4" />
+  <UPage v-if="post" class="w-full min-w-0 max-w-6xl py-8 sm:py-10">
+    <UBreadcrumb :items="breadcrumb" class="mb-4 max-w-full overflow-x-auto" />
 
     <UPageHeader
       :title="post.title"
@@ -273,10 +273,10 @@ useHead(() => ({
       <UContentToc :links="post.body.toc.links" />
     </template>
 
-    <UPageBody>
+    <UPageBody class="min-w-0 max-w-full">
       <ContentRenderer
         :value="post.body"
-        class="prose dark:prose-invert max-w-none leading-relaxed"
+        class="prose dark:prose-invert max-w-none leading-relaxed break-words"
       />
 
       <!-- Sequential Prev / Next Navigation -->

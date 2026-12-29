@@ -171,7 +171,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UPage class="w-full max-w-5xl py-10">
+  <UPage class="w-full min-w-0 max-w-5xl py-8 sm:py-10">
     <UPageHeader
       :title="$t('navigation.categories')"
       :description="$t('topics.pageDescription')"
@@ -246,30 +246,30 @@ useSeoMeta({
     </div>
 
     <!-- Collapsible Topic Cards -->
-    <div v-else class="flex flex-col gap-5">
+    <div v-else class="flex flex-col gap-4 sm:gap-5 min-w-0">
       <UCollapsible
         v-for="topic in groupedTopics"
         :key="topic.key"
         :open="isTopicOpen(topic.key)"
         :unmount-on-hide="false"
-        class="rounded-2xl bg-(--ui-bg-elevated) border border-(--ui-border) hover:border-[#DCA006]/45 transition-colors overflow-hidden"
+        class="w-full min-w-0 rounded-2xl bg-(--ui-bg-elevated) border border-(--ui-border) hover:border-[#DCA006]/45 transition-colors overflow-hidden"
         @update:open="(val) => setTopicOpen(topic.key, val)"
       >
         <template #default="{ open }">
           <button
             type="button"
-            class="w-full text-left p-5 sm:p-7 flex flex-wrap items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+            class="w-full min-w-0 text-left p-4 sm:p-7 flex flex-col sm:flex-row sm:items-start justify-between gap-3.5 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
           >
-            <div class="flex items-start gap-3.5 min-w-0 flex-1">
-              <div class="flex shrink-0 items-center justify-center w-11 h-11 rounded-xl bg-[#DCA006]/12 border border-[#DCA006]/35 text-[#DCA006]">
+            <div class="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
+              <div class="flex shrink-0 items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#DCA006]/12 border border-[#DCA006]/35 text-[#DCA006]">
                 <UIcon :name="topic.icon" class="w-5 h-5" />
               </div>
 
               <div class="min-w-0 flex-1">
-                <h2 class="font-mono font-bold text-lg sm:text-xl text-highlighted">
+                <h2 class="font-mono font-bold text-base sm:text-xl text-highlighted break-words">
                   {{ getTopicTitle(topic.key) }}
                 </h2>
-                <p v-if="getTopicDescription(topic.key)" class="mt-1 text-sm text-muted max-w-2xl">
+                <p v-if="getTopicDescription(topic.key)" class="mt-1 text-xs sm:text-sm text-muted max-w-2xl break-words">
                   {{ getTopicDescription(topic.key) }}
                 </p>
 
@@ -278,16 +278,16 @@ useSeoMeta({
                   <span
                     v-for="sub in topic.subcategories"
                     :key="sub.key"
-                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-(--ui-bg) border border-(--ui-border-muted) font-mono text-[11px] text-muted"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-(--ui-bg) border border-(--ui-border-muted) font-mono text-[11px] text-muted max-w-full"
                   >
-                    <span>{{ getSubcategoryTitle(sub.key) }}</span>
-                    <span class="text-[#DCA006]">({{ sub.posts.length }})</span>
+                    <span class="truncate">{{ getSubcategoryTitle(sub.key) }}</span>
+                    <span class="text-[#DCA006] shrink-0">({{ sub.posts.length }})</span>
                   </span>
                 </div>
               </div>
             </div>
 
-            <div class="flex items-center gap-2.5 shrink-0 self-center">
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-(--ui-border-muted) w-full sm:w-auto">
               <UBadge color="primary" variant="subtle" class="font-mono">
                 {{ topic.total }} {{ $t("topics.articlesCount") }}
               </UBadge>
@@ -303,22 +303,22 @@ useSeoMeta({
         </template>
 
         <template #content>
-          <div class="px-5 sm:px-7 pb-6 pt-2 border-t border-(--ui-border)">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3">
+          <div class="px-4 sm:px-7 pb-5 sm:pb-6 pt-2 border-t border-(--ui-border) min-w-0">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 mt-3 min-w-0">
               <UCollapsible
                 v-for="sub in topic.subcategories"
                 :key="sub.key"
                 :open="isSubOpen(topic.key, sub.key)"
                 :unmount-on-hide="false"
-                class="rounded-xl bg-(--ui-bg) border border-(--ui-border-muted) hover:border-[#DCA006]/40 transition-colors overflow-hidden self-start"
+                class="w-full min-w-0 rounded-xl bg-(--ui-bg) border border-(--ui-border-muted) hover:border-[#DCA006]/40 transition-colors overflow-hidden self-start"
                 @update:open="(val) => setSubOpen(topic.key, sub.key, val)"
               >
                 <template #default="{ open: subOpen }">
                   <button
                     type="button"
-                    class="w-full text-left px-4 py-3 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
+                    class="w-full min-w-0 text-left px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/60"
                   >
-                    <span class="font-mono font-semibold text-xs uppercase tracking-wider text-[#DCA006]">
+                    <span class="font-mono font-semibold text-xs uppercase tracking-wider text-[#DCA006] truncate">
                       {{ getSubcategoryTitle(sub.key) }}
                     </span>
 
@@ -336,20 +336,20 @@ useSeoMeta({
                 </template>
 
                 <template #content>
-                  <ul class="flex flex-col gap-1.5 px-4 pb-3.5 pt-2 border-t border-(--ui-border-muted)">
-                    <li v-for="article in sub.posts" :key="article.id">
+                  <ul class="flex flex-col gap-1.5 px-3.5 sm:px-4 pb-3.5 pt-2 border-t border-(--ui-border-muted) min-w-0">
+                    <li v-for="article in sub.posts" :key="article.id" class="min-w-0">
                       <NuxtLink
                         :to="localePath(`/articles${stripLocaleFromPath(article.path)}`)"
-                        class="group flex items-start justify-between gap-3 py-1.5 text-sm text-toned hover:text-[#DCA006] transition-colors"
+                        class="group flex items-start justify-between gap-2.5 py-1.5 text-xs sm:text-sm text-toned hover:text-[#DCA006] transition-colors min-w-0"
                       >
-                        <span class="flex items-baseline gap-2 min-w-0">
+                        <span class="flex items-baseline gap-2 min-w-0 flex-1">
                           <span
                             v-if="article.order !== undefined"
                             class="font-mono text-xs text-[#A0673E] shrink-0"
                           >
                             {{ String(article.order).padStart(2, "0") }}.
                           </span>
-                          <span class="font-medium truncate group-hover:underline">
+                          <span class="font-medium line-clamp-2 sm:truncate group-hover:underline break-words">
                             {{ article.title }}
                           </span>
                         </span>
