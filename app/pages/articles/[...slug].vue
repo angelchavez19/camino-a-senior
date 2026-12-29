@@ -49,6 +49,14 @@ const adjacent = computed(
   () => pageData.value?.adjacent ?? { prev: null, next: null }
 );
 const sectionPosts = computed(() => pageData.value?.sectionPosts ?? []);
+const isNotFound = computed(() => pageData.value?.kind === "not-found");
+
+if (import.meta.server && isNotFound.value) {
+  const event = useRequestEvent();
+  if (event) {
+    setResponseStatus(event, 404);
+  }
+}
 
 const sectionTitle = computed<string>(() => {
   const parts = slugKey.value.split("/").filter(Boolean);
@@ -70,20 +78,6 @@ const getSubcategoryLabel = (key: string): string => {
   return t(full) === full ? key : t(full);
 };
 
-useSeoMeta({
-  title: () => {
-    if (post.value) return `${post.value.title} — Camino a Senior`;
-    if (sectionPosts.value.length > 0)
-      return `${sectionTitle.value} — Camino a Senior`;
-    return `${t("pages.page-not-found.title")} — Camino a Senior`;
-  },
-  description: () => post.value?.description || t("seo.description"),
-  ogType: () => (post.value ? "article" : "website"),
-  ogTitle: () => post.value?.title || sectionTitle.value || "Camino a Senior",
-  ogDescription: () => post.value?.description || t("seo.description"),
-  ogImage: () => post.value?.image || undefined,
-});
-
 const breadcrumb = computed(() => {
   return getBreadcrumbItems(route.params.slug, locale.value);
 });
@@ -92,6 +86,151 @@ const date = computed<string | undefined>(() => {
   if (!post.value) return undefined;
   return formatDate(post.value.date, locale.value);
 });
+
+const isoDate = computed<string | undefined>(() => {
+  if (!post.value?.date) return undefined;
+  const parsed = new Date(post.value.date as string | Date);
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+});
+
+const ogImageUrl = computed(() =>
+  resolveOgImageUrl(post.value?.image as string | undefined)
+);
+
+const pageCanonicalUrl = computed(() => {
+  const cleaned = route.path.replace(/\/+$/, "");
+  return `${SITE_URL}${cleaned || "/"}`;
+});
+
+const resolvedSeoTitle = computed(() => {
+  if (post.value) return formatSeoTitle(post.value.title);
+  if (sectionPosts.value.length > 0) return formatSeoTitle(sectionTitle.value);
+  return formatSeoTitle(t("pages.page-not-found.title"));
+});
+
+const resolvedSeoDescription = computed(() => {
+  if (post.value?.description) return post.value.description;
+  if (sectionPosts.value.length > 0) {
+    return `${sectionTitle.value} — ${sectionPosts.value.length} ${t("topics.articlesCount")} · ${SITE_NAME}`;
+  }
+  return t("seo.description");
+});
+
+useSeoMeta({
+  title: () => resolvedSeoTitle.value,
+  description: () => resolvedSeoDescription.value,
+  robots: () => (isNotFound.value ? "noindex, nofollow" : "index, follow"),
+  ogType: () => (post.value ? "article" : "website"),
+  ogTitle: () => post.value?.title || sectionTitle.value || SITE_NAME,
+  ogDescription: () => resolvedSeoDescription.value,
+  ogImage: () => ogImageUrl.value,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: "image/png",
+  ogImageAlt: () => post.value?.title || sectionTitle.value || SITE_NAME,
+  twitterCard: "summary_large_image",
+  twitterTitle: () => post.value?.title || sectionTitle.value || SITE_NAME,
+  twitterDescription: () => resolvedSeoDescription.value,
+  twitterImage: () => ogImageUrl.value,
+  twitterImageAlt: () => post.value?.title || sectionTitle.value || SITE_NAME,
+  articlePublishedTime: () => isoDate.value,
+  articleModifiedTime: () => isoDate.value,
+  articleAuthor: () => (post.value ? ["Angel Chávez"] : undefined),
+  articleSection: () =>
+    post.value?.subcategory
+      ? getSubcategoryLabel(String(post.value.subcategory))
+      : undefined,
+  articleTag: () =>
+    Array.isArray(post.value?.tags) ? (post.value.tags as string[]) : undefined,
+});
+
+const structuredDataScripts = computed(() => {
+  const scripts: Array<{ key: string; type: string; innerHTML: string }> = [];
+
+  if (post.value) {
+    const proficiencyMap: Record<string, string> = {
+      beginner: "Beginner",
+      intermediate: "Intermediate",
+      advanced: "Expert",
+    };
+    const articleSchema = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: post.value.title,
+      description: resolvedSeoDescription.value,
+      image: ogImageUrl.value,
+      datePublished: isoDate.value,
+      dateModified: isoDate.value,
+      inLanguage: locale.value,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": pageCanonicalUrl.value,
+      },
+      author: {
+        "@type": "Person",
+        name: "Angel Chávez",
+        url: "https://angelchavez.dev",
+      },
+      publisher: {
+        "@type": "Person",
+        name: "Angel Chávez",
+        url: SITE_URL,
+      },
+      ...(post.value.subcategory
+        ? { articleSection: getSubcategoryLabel(String(post.value.subcategory)) }
+        : {}),
+      ...(post.value.difficulty
+        ? {
+            proficiencyLevel:
+              proficiencyMap[String(post.value.difficulty)] ?? "Intermediate",
+          }
+        : {}),
+      ...(Array.isArray(post.value.tags) && post.value.tags.length > 0
+        ? { keywords: (post.value.tags as string[]).join(", ") }
+        : {}),
+    };
+
+    scripts.push({
+      key: "ld-article",
+      type: "application/ld+json",
+      innerHTML: JSON.stringify(articleSchema),
+    });
+  }
+
+  if ((post.value || sectionPosts.value.length > 0) && breadcrumb.value?.length) {
+    const homeUrl = locale.value === "es" ? `${SITE_URL}/es` : `${SITE_URL}/`;
+    const items = [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE_NAME,
+        item: homeUrl,
+      },
+      ...breadcrumb.value.map((crumb, idx) => ({
+        "@type": "ListItem",
+        position: idx + 2,
+        name: crumb.label,
+        item: `${SITE_URL}${crumb.to}`,
+      })),
+    ];
+
+    scripts.push({
+      key: "ld-breadcrumb",
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: items,
+      }),
+    });
+  }
+
+  return scripts;
+});
+
+useHead(() => ({
+  script: structuredDataScripts.value,
+}));
 </script>
 
 <template>
