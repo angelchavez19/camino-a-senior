@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Camino a Senior — Blog de Ingeniería por Angel Chávez",
+    "description": "Guías técnicas, notas de arquitectura de software y consejos prácticos para desarrolladores creciendo hacia nivel senior."
+  },
   "navigation": {
     "articles": "Artículos",
     "categories": "Temas",
@@ -7,7 +11,8 @@
   "layouts": {
     "default": {
       "header": {
-        "github": "Abrir en GitHub"
+        "github": "Abrir en GitHub",
+        "portfolio": "Portafolio de Angel Chávez"
       },
       "footer": {
         "contribute": "Contribuye en GitHub"
@@ -17,8 +22,20 @@
   "pages": {
     "index": {
       "hero": {
-        "description": "Guías, tips y tutoriales para mejorar tus habilidades de programación y crecer como developer (sin aburrirte en el intento)."
+        "headline": "por Angel Chávez · Notas de Ingeniería",
+        "description": "Guías, notas de arquitectura de software y consejos prácticos para subir tu nivel como developer (sin relleno aburrido)."
+      },
+      "latest": {
+        "title": "Últimos artículos",
+        "viewAll": "Ver todos"
       }
+    },
+    "articles": {
+      "description": "Guías prácticas, arquitectura de software y aprendizajes de proyectos reales."
+    },
+    "coming-soon": {
+      "badge": "En construcción",
+      "description": "Esta sección se irá armando conforme publique más artículos. Mientras tanto puedes leer los artículos disponibles."
     },
     "page-not-found": {
       "title": "Página no encontrada",

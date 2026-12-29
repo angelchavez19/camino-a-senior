@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Camino a Senior — Developer Blog by Angel Chávez",
+    "description": "Engineering guides, software architecture notes, and practical tips for developers growing toward senior level."
+  },
   "navigation": {
     "articles": "Articles",
     "categories": "Topics",
@@ -7,7 +11,8 @@
   "layouts": {
     "default": {
       "header": {
-        "github": "Open on GitHub"
+        "github": "Open on GitHub",
+        "portfolio": "Angel Chávez Portfolio"
       },
       "footer": {
         "contribute": "Contribute on GitHub"
@@ -17,8 +22,20 @@
   "pages": {
     "index": {
       "hero": {
-        "description": "Guides, tips, and tutorials to level up your coding skills and grow as a developer (without boring stuff)."
+        "headline": "by Angel Chávez · Obsidian Notes",
+        "description": "Guides, software architecture notes, and practical tips to level up your engineering craft (without the boring fluff)."
+      },
+      "latest": {
+        "title": "Latest Articles",
+        "viewAll": "View all"
       }
+    },
+    "articles": {
+      "description": "Deep dives, architecture guides, and hands-on notes from real projects."
+    },
+    "coming-soon": {
+      "badge": "Work in progress",
+      "description": "This section is being curated as new articles go live. Explore the published articles in the meantime."
     },
     "page-not-found": {
       "title": "Page not found",
