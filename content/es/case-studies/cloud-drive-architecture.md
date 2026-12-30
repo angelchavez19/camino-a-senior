@@ -13,7 +13,7 @@ image: /images/case-studies/cloud-drive-architecture.svg
 
 Construir un "clon de Google Drive" es fácil si solo subes archivos por un endpoint `multipart/form-data` y guardas rutas en PostgreSQL. El problema aparece cuando diseñas el sistema como si realmente fuera a correr en producción: **subidas de gigabytes sin tumbar la RAM del servidor**, control de cuotas que el cliente no pueda falsificar, autenticación híbrida sin vulnerabilidades de *account pre-hijacking*, generación asíncrona de miniaturas sin pagar un clúster de Redis en idle, versionado de archivos y pruebas E2E reproducibles en CI.
 
-**CloudDrive** ([repositorio en GitHub](https://github.com/angelchavez19/cloud-drive)) es el proyecto que construí para aterrizar esas decisiones sobre **AWS CDK**, un backend en **Go** casi sin dependencias externas y un frontend en **Next.js 16 + React 19**. En este caso de estudio repaso las decisiones clave (documentadas en sus 9 ADRs), los trade-offs reales y qué mejoraría en una siguiente iteración.
+**CloudDrive** ([repositorio en GitHub](https://github.com/angelchavez19/cloud-drive)) es el proyecto que construí para aterrizar esas decisiones sobre **AWS CDK**, un backend en **Go** casi sin dependencias externas y un frontend en **Next.js 16 + React 19**. En este caso de estudio repaso las decisiones clave (documentadas en sus 10 ADRs), los perfiles de despliegue desde `$0/mes` hasta alta disponibilidad y los trade-offs reales detrás de cada capa.
 
 ::content-image{alt="Arquitectura event-driven de CloudDrive sobre AWS: subidas directas a S3, DynamoDB Single-Table con TTL, Cognito PKCE y pipelines asíncronos con SQS + DLQ" src="/images/case-studies/cloud-drive-architecture.svg"}
 ::
@@ -85,14 +85,15 @@ Para generarlos de forma asíncrona, evalué cuatro alternativas:
 | **Aislamiento de fallos** | Reintentos en librería | Poca visibilidad | **Visibility Timeout + DLQ + Alarma** | Errores llegan al usuario |
 | **Paridad con LocalStack** | Requiere contenedor extra | Inestable (DinD) | **Total** (`S3 → SQS` nativo + poller Go) | No soportado limpiamente |
 
-### Tres detalles que evitan bugs de producción en el pipeline
+### Cuatro detalles que evitan bugs de producción en el pipeline
 
-1. **Cero recursión infinita:** la notificación de S3 filtra estrictamente por el prefijo `users/`, mientras los thumbnails se escriben en `thumbnails/<userSub>/<itemId>.jpg`. Guardar una miniatura nunca puede disparar otro evento.
-2. **Detección en 3 capas (no confiar en la extensión ni en el MIME):**
+1. **Aislamiento total del API (`ADR-010`):** aunque en desarrollo local con LocalStack el poller puede correr embebido dentro del servidor Go, en AWS el procesamiento de miniaturas corre en un binario dedicado (`backend/cmd/thumbnail-worker`) desplegado como **AWS Lambda ARM64 (`provided.al2023`, `1024 MiB`, timeout `60s`)** conectado a SQS con **Partial Batch Response** (`reportBatchItemFailures: true`) y `maxConcurrency: 5`. Al desplegar con CDK, `ENABLE_EMBEDDED_THUMBNAIL_WORKER=false` desactiva el poller embebido y remueve los permisos de la cola del rol IAM del API: los picos de imágenes de 25 MB nunca degradan la latencia HTTP.
+2. **Cero recursión infinita:** la notificación de S3 filtra estrictamente por el prefijo `users/`, mientras los thumbnails se escriben en `thumbnails/<userSub>/<itemId>.jpg`. Guardar una miniatura nunca puede disparar otro evento.
+3. **Detección en 3 capas (no confiar en la extensión ni en el MIME):**
    - *Capa 1 (pre-descarga):* allowlist normalizada de MIME/extensión para ignorar `.zip`, `.mp4` o `.exe` sin gastar un `GetObject` en S3.
    - *Capa 2 (magic bytes y contenedor):* tras descargar (limitado a `25 MB` con `io.LimitReader`), se inspeccionan bytes reales (`FF D8 FF`, `89 50 4E 47`, `%PDF-`, o `PK 03 04` más entrada interna obligatoria como `word/document.xml` para distinguir `.docx` de un `.zip` cualquiera).
    - *Capa 3 (protección anti decompression-bomb):* `image.DecodeConfig` valida dimensiones antes de decodificar píxeles y rechaza imágenes que superen `40 megapíxeles` o `10000×10000` px.
-3. **Sin problema N+1:** `GET /api/items` embebe directamente una URL prefirmada de 15 minutos en cada ítem con `thumbnailStatus == READY`, para que el frontend pinte la grilla en paralelo en una sola llamada.
+4. **Sin problema N+1:** `GET /api/items` embebe directamente una URL prefirmada de 15 minutos en cada ítem con `thumbnailStatus == READY`, para que el frontend pinte la grilla en paralelo en una sola llamada.
 
 El mismo patrón **`SQS + DLQ + Alarma CloudWatch`** se reutilizó para los correos de invitación al compartir archivos o carpetas: el permiso se guarda primero en DynamoDB, la notificación se encola de forma asíncrona (`< 30 ms` en la API) y el worker entrega vía **Amazon SES v2** (con IAM Task Role) o SMTP con `wneessen/go-mail`, cayendo automáticamente a un pool acotado en memoria con *graceful shutdown* en entornos locales sin SQS.
 
@@ -105,30 +106,41 @@ Otros tres pilares hicieron que el sistema se sintiera completo y coherente:
 - **Herencia de permisos en carpetas sin duplicar filas:** en vez de clonar filas de permisos por cada archivo hijo al compartir una carpeta, `resolveSharedAccess` sube por la cadena de padres (con límite de 64 niveles y detección de ciclos), toma el rol más alto (`editor > viewer`), revoca el acceso al subárbol si cualquier ancestro entra a la papelera y construye *breadcrumbs* acotados a la carpeta compartida para no filtrar nombres de carpetas externas.
 - **Enlaces públicos con contraseña segura:** las contraseñas se hashean con **PBKDF2-HMAC-SHA256** (120,000 iteraciones, salt aleatorio de 16 bytes, comparación en tiempo constante) y se verifican siempre en el body de un `POST`, nunca por query string.
 - **Versionado nativo en S3:** `CloudDriveFilesBucket` tiene `versioned: true` con retención de hasta 10 versiones previas durante 90 días. Restaurar una versión antigua usa `CopyObjectVersion` (no destructivo), y vaciar la papelera purga todas las versiones y *delete markers* con `DeleteAllObjectVersions`.
-- **SigV4 en Go estándar (`backend/internal/awsclient`):** todas las llamadas a Cognito, DynamoDB, S3, SQS y SES v2 se firman con un cliente propio sobre `net/http` y `crypto/hmac` (soporta credenciales estáticas en LocalStack, ECS Container Credentials e IMDSv2 con caché thread-safe y refresco automático). El resultado es un `go.mod` con **una única dependencia directa** (`github.com/wneessen/go-mail` para manejar TLS/STARTTLS y MIME en SMTP).
+- **SigV4 y runtimes Lambda en Go estándar (`backend/internal/awsclient`, `backend/internal/lambdahttp`):** todas las llamadas a Cognito, DynamoDB, S3, SQS y SES v2 se firman con un cliente propio sobre `net/http` y `crypto/hmac` (soporta credenciales estáticas en LocalStack, ECS Container Credentials e IMDSv2 con caché thread-safe y refresco automático), y el adaptador HTTP para **Lambda Function URL v2** tampoco requiere SDK externo. El resultado es un `go.mod` con **una única dependencia directa** (`github.com/wneessen/go-mail` para manejar TLS/STARTTLS y MIME en SMTP).
 
 ---
 
-## 6. Infraestructura como código, CI real con LocalStack y qué mejoraría hoy
+## 6. Perfiles de costo en AWS CDK, CI real con LocalStack y próximos pasos
 
-Todo el stack se define en **AWS CDK** (`aws/cloud-drive/lib/cloud-drive-stack.ts`) con guardrails de producción: bandera `RETAIN_DATA=true` para proteger S3/DynamoDB/Cognito y activar Point-in-Time Recovery, certificados ACM validados por DNS, alarmas CloudWatch (DLQ de thumbnails y emails, errores de `PreSignUp`, throttles de DynamoDB y 5xx del ALB) enrutadas a un tópico **SNS con TLS obligatorio**, y un script `pnpm cdk:preflight` que valida credenciales y configuración antes de desplegar.
+Todo el stack se define en **AWS CDK** (`aws/cloud-drive/lib/cloud-drive-stack.ts`) con guardrails de producción: bandera `RETAIN_DATA=true` para proteger S3/DynamoDB/Cognito y activar Point-in-Time Recovery, certificados ACM validados por DNS, secretos OAuth resueltos dinámicamente desde **AWS Secrets Manager** (`GOOGLE_CLIENT_SECRET_NAME`, con un guardrail en síntesis y preflight que rechaza secretos en texto plano cuando `RETAIN_DATA=true`), alarmas CloudWatch (DLQs, errores de `PreSignUp` y de la Lambda de thumbnails, throttles de DynamoDB y 5xx del ALB) enrutadas a un tópico **SNS con TLS obligatorio**, y `pnpm cdk:preflight` antes de desplegar.
+
+### Arquitectura adaptable al presupuesto (`ADR-010`)
+
+En la primera versión del stack, activar `DEPLOY_BACKEND=true` siempre levantaba NAT Gateway + 2 ALBs + 4 tareas ECS Fargate (~$90–$100/mes fijos), algo excesivo para demos o staging. Con **ADR-010**, la infraestructura soporta cuatro perfiles con solo cambiar variables de entorno:
+
+| Perfil | Flags CDK | Topología de cómputo | Costo idle est. |
+| --- | --- | --- | --- |
+| **Solo datos y eventos** | `DEPLOY_BACKEND=false` | Cognito, S3, DynamoDB, SQS (+ DLQs), Lambdas `PreSignUp` y Thumbnails | **`$0 / mes`** |
+| **Serverless Demo** | `DEPLOY_BACKEND=true`<br/>`BACKEND_COMPUTE=lambda` | API Go ARM64 en **AWS Lambda Function URL** (sin VPC/NAT/ALB) + Next.js en Vercel/Cloudflare | **`$0 / mes`** |
+| **Budget ECS** | `BACKEND_COMPUTE=fargate`<br/>`DEPLOYMENT_PROFILE=budget` | Subredes públicas (`0` NAT Gateways), 1 tarea/servicio y **un solo ALB compartido** | **~$25–$35 / mes** |
+| **Production HA ECS** | `BACKEND_COMPUTE=fargate`<br/>`DEPLOYMENT_PROFILE=ha` + `RETAIN_DATA=true` | Multi-AZ con subredes privadas, NAT Gateway, ALBs dedicados, 2 tareas/servicio y PITR | **~$90–$100 / mes** |
 
 En **GitHub Actions**, cada push corre:
-1. `go vet`, `go test -race` y build del backend.
+1. `go vet`, `go test -race` y build del backend (incluyendo `cmd/server` y `cmd/thumbnail-worker`).
 2. Biome, typecheck, tests de CDK y build de Next.js.
 3. Un job **`e2e-localstack`** que levanta `localstack/localstack:3.8` (`s3,dynamodb,sqs`), ejecuta 11 suites contra APIs AWS reales y luego corre **Playwright en Chromium** cubriendo registro, recarga SSR, subida directa a S3, versionado/restauración, compartición de carpetas y enlaces públicos con contraseña.
 
-::callout{color="warning" icon="i-lucide-wrench"}
-**Crítica honesta — qué mejoraría en una v2:** ninguna arquitectura es perfecta, y documentar los trade-offs pendientes también es parte del criterio senior:
-1. **Costo fijo de cómputo en ECS Fargate:** la capa de datos y colas cuesta `$0` en idle, pero activar `deployBackend=true` + `deployFrontend=true` levanta 1 NAT Gateway, 2 ALBs y 4 tareas Fargate (~$90–$100/mes fijos). Para una demo pública económica, migraría el frontend a Vercel/Cloudflare y el API a **AWS App Runner** o **Lambda Web Adapter** (o usaría subredes públicas sin NAT + 1 solo ALB para staging).
-2. **Aislamiento del worker de thumbnails:** hoy los pollers SQS corren como goroutines dentro del mismo contenedor HTTP (`256 CPU / 512 MiB`). En producción real, un pico de imágenes de 25 MB competiría por CPU/RAM con las peticiones HTTP; separarlo en un servicio worker dedicado o en una **AWS Lambda** con event source mapping de SQS elimina esa contención.
-3. **Secretos en CDK:** el `clientSecret` de Google OAuth se pasa hoy vía `cdk.SecretValue.unsafePlainText(...)`. En un entorno productivo debería leerse desde **AWS Secrets Manager** (`SecretValue.secretsManager`).
+::callout{color="info" icon="i-lucide-compass"}
+**Siguientes pasos naturales si creciera el tráfico:**
+1. **Caché en borde con CloudFront:** servir los thumbnails con *CloudFront Signed Cookies* reduciría los costos de salida directa desde S3 y bajaría la latencia de la vista en cuadrícula a escala global.
+2. **Rasterizado visual completo de documentos y video:** gracias a la abstracción del paquete `thumbnail`, se puede pasar de tarjetas generadas en Go puro a una Lambda en contenedor con `poppler`/`libreoffice` o `ffmpeg` sin tocar el pipeline `S3 → SQS (+ DLQ)` ni el esquema de DynamoDB.
+3. **Trazabilidad distribuida (OpenTelemetry):** propagar `traceparent` desde el API Go hacia los mensajes SQS y las Lambdas para correlacionar una subida lenta de punta a punta en CloudWatch X-Ray.
 ::
 
 ---
 
 ## Conclusión
 
-Lo más valioso de construir **CloudDrive** no fue tener otro clon visual de Google Drive, sino obligarme a resolver los problemas de borde que rara vez aparecen en tutoriales: cuotas autoritativas contra S3, consistencia multi-instancia sin Redis, seguridad real en account linking, prevención de *decompression bombs* y pruebas E2E contra servicios AWS reales en CI.
+Lo más valioso de construir **CloudDrive** no fue tener otro clon visual de Google Drive, sino obligarme a resolver los problemas de borde que rara vez aparecen en tutoriales: cuotas autoritativas contra S3, consistencia multi-instancia sin Redis, seguridad real en account linking, aislamiento de workers en Lambda ARM64, perfiles de costo desde `$0/mes` hasta HA y pruebas E2E contra servicios AWS reales en CI.
 
-Puedes explorar el código fuente completo y los 9 ADRs originales en [github.com/angelchavez19/cloud-drive](https://github.com/angelchavez19/cloud-drive).
+Puedes explorar el código fuente completo, la guía rápida de arranque y los 10 ADRs originales en [github.com/angelchavez19/cloud-drive](https://github.com/angelchavez19/cloud-drive).

@@ -47,7 +47,7 @@
     <text x="16" y="28" class="mono" font-size="11" font-weight="700" fill="#38BDF8">STATELESS API · SIGV4</text>
     <text x="16" y="50" class="mono" font-size="13" font-weight="700" fill="#F4F3F4">Go Backend (Pure Stdlib)</text>
     <text x="16" y="70" class="sans" font-size="11" fill="#98979A">JWKS auth · Presigning · HeadObject</text>
-    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">IAM Task Role (ECS) / LocalStack</text>
+    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">Lambda URL ($0) / ECS Fargate</text>
   </g>
 
   <!-- Box 3: Amazon S3 -->
@@ -80,7 +80,7 @@
     <text x="16" y="28" class="mono" font-size="11" font-weight="700" fill="#E3A876">IDENTITY &amp; SECURITY</text>
     <text x="16" y="50" class="mono" font-size="13" font-weight="700" fill="#F4F3F4">Amazon Cognito + Lambda</text>
     <text x="16" y="70" class="sans" font-size="11" fill="#98979A">Google OAuth2 PKCE + Email/Password</text>
-    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">PreSignUp linking · Anti pre-hijacking</text>
+    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">PreSignUp · Secrets Manager · MFA</text>
   </g>
 
   <!-- Box 5: DynamoDB Single-Table -->
@@ -123,8 +123,8 @@
 
   <g transform="translate(268, 382)">
     <rect width="206" height="64" rx="10" fill="#15171D" stroke="#38BDF8" stroke-opacity="0.6"/>
-    <text x="12" y="23" class="mono" font-size="11" font-weight="700" fill="#38BDF8">Go Thumbnail Engine</text>
-    <text x="12" y="40" class="sans" font-size="10.5" fill="#C4C2C3">Magic-bytes + 40MP guard</text>
+    <text x="12" y="23" class="mono" font-size="11" font-weight="700" fill="#38BDF8">Thumbnail Lambda (ARM64)</text>
+    <text x="12" y="40" class="sans" font-size="10.5" fill="#C4C2C3">Partial Batch · Magic-bytes · 40MP</text>
     <text x="12" y="54" class="mono" font-size="9.5" fill="#8C8B8E">PUT thumbnails/ + DDB READY</text>
   </g>
 
