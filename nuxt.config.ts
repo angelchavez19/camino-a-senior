@@ -45,7 +45,7 @@ export default defineNuxtConfig({
   },
   i18n: {
     // NOTE: If change locales, also update the ~/types/i18n.ts file
-    vueI18n: "./i18n.config.ts",
+    vueI18n: "../i18n.config.ts",
     locales: [
       { code: "en", file: "en.json" },
       { code: "es", file: "es.json" },

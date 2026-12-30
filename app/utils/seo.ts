@@ -8,7 +8,11 @@ export const resolveOgImageUrl = (image?: string): string => {
     return image;
   }
 
-  if (image.startsWith("/images/design-patterns/") && image.endsWith(".svg")) {
+  if (
+    (image.startsWith("/images/design-patterns/") ||
+      image.startsWith("/images/case-studies/")) &&
+    image.endsWith(".svg")
+  ) {
     const pngRel = image.slice("/images/".length).replace(/\.svg$/, ".png");
     return `${SITE_URL}/og/${pngRel}`;
   }

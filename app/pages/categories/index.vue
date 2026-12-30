@@ -31,6 +31,10 @@ const TOPIC_META: Record<string, { icon: string; subOrder: string[] }> = {
     icon: "i-lucide-layers",
     subOrder: ["hexagonal-architecture"],
   },
+  "case-studies": {
+    icon: "i-lucide-cloud",
+    subOrder: ["cloud-architecture"],
+  },
 };
 
 const searchQuery = ref("");

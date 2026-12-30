@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="CloudDrive Event-Driven AWS Architecture: Direct S3 Presigned/Multipart uploads, DynamoDB Single-Table with TTL, Cognito PKCE auth, and SQS + DLQ async pipelines">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#262933" opacity="0.6"/>
+    </pattern>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DCA006"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrowSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowBronze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E3A876"/>
+    </marker>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="960" height="500" rx="18" fill="#0F1014"/>
+  <rect width="960" height="500" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="958" height="498" rx="18" fill="none" stroke="#262933" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="480" y="38" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#DCA006" letter-spacing="2">CASE STUDY · AWS EVENT-DRIVEN · GO STDLIB + NEXT.JS 16</text>
+  <text x="480" y="68" text-anchor="middle" class="mono" font-size="24" font-weight="700" fill="#F4F3F4">CloudDrive Architecture Overview</text>
+
+  <!-- Row 1: Browser / Next.js -> Go API -> S3 -->
+  <!-- Box 1: Browser + Next.js -->
+  <g transform="translate(36, 98)">
+    <rect width="236" height="92" rx="13" fill="#15171D" stroke="#DCA006" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect width="236" height="4" rx="2" fill="#DCA006"/>
+    <text x="16" y="28" class="mono" font-size="11" font-weight="700" fill="#DCA006">CLIENT &amp; SSR EDGE</text>
+    <text x="16" y="50" class="mono" font-size="13" font-weight="700" fill="#F4F3F4">Next.js 16 + React 19</text>
+    <text x="16" y="70" class="sans" font-size="11" fill="#98979A">SSR proxy token refresh (HttpOnly)</text>
+    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">Direct PUT (&lt;20MB) / Multipart 8MB</text>
+  </g>
+
+  <!-- Box 2: Go API -->
+  <g transform="translate(352, 98)">
+    <rect width="256" height="92" rx="13" fill="#15171D" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect width="256" height="4" rx="2" fill="#38BDF8"/>
+    <text x="16" y="28" class="mono" font-size="11" font-weight="700" fill="#38BDF8">STATELESS API · SIGV4</text>
+    <text x="16" y="50" class="mono" font-size="13" font-weight="700" fill="#F4F3F4">Go Backend (Pure Stdlib)</text>
+    <text x="16" y="70" class="sans" font-size="11" fill="#98979A">JWKS auth · Presigning · HeadObject</text>
+    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">IAM Task Role (ECS) / LocalStack</text>
+  </g>
+
+  <!-- Box 3: Amazon S3 -->
+  <g transform="translate(688, 98)">
+    <rect width="236" height="92" rx="13" fill="#15171D" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect width="236" height="4" rx="2" fill="#10B981"/>
+    <text x="16" y="28" class="mono" font-size="11" font-weight="700" fill="#10B981">OBJECT STORAGE</text>
+    <text x="16" y="50" class="mono" font-size="13" font-weight="700" fill="#F4F3F4">Amazon S3 (Private)</text>
+    <text x="16" y="70" class="sans" font-size="11" fill="#98979A">users/&lt;sub&gt;/... · thumbnails/...</text>
+    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">Versioned (90d) · BLOCK_ALL · SSL</text>
+  </g>
+
+  <!-- Arrows Row 1 -->
+  <line x1="272" y1="138" x2="346" y2="138" stroke="#DCA006" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <text x="309" y="129" text-anchor="middle" class="mono" font-size="9.5" fill="#DCA006">REST/Auth</text>
+
+  <line x1="608" y1="138" x2="682" y2="138" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowSky)"/>
+  <text x="645" y="129" text-anchor="middle" class="mono" font-size="9.5" fill="#38BDF8">SigV4/Head</text>
+
+  <!-- Direct Upload arc from Browser to S3 -->
+  <path d="M 154 98 C 154 78, 806 78, 806 94" fill="none" stroke="#10B981" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowGreen)"/>
+  <rect x="336" y="75" width="288" height="17" rx="5" fill="#0F1014"/>
+  <text x="480" y="87" text-anchor="middle" class="mono" font-size="9.5" fill="#10B981">Direct Browser Upload (Presigned / Multipart)</text>
+
+  <!-- Row 2: Cognito + DynamoDB Single-Table -->
+  <!-- Box 4: Cognito -->
+  <g transform="translate(36, 228)">
+    <rect width="276" height="92" rx="13" fill="#15171D" stroke="#A0673E" stroke-opacity="0.75" stroke-width="1.5"/>
+    <rect width="276" height="4" rx="2" fill="#A0673E"/>
+    <text x="16" y="28" class="mono" font-size="11" font-weight="700" fill="#E3A876">IDENTITY &amp; SECURITY</text>
+    <text x="16" y="50" class="mono" font-size="13" font-weight="700" fill="#F4F3F4">Amazon Cognito + Lambda</text>
+    <text x="16" y="70" class="sans" font-size="11" fill="#98979A">Google OAuth2 PKCE + Email/Password</text>
+    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">PreSignUp linking · Anti pre-hijacking</text>
+  </g>
+
+  <!-- Box 5: DynamoDB Single-Table -->
+  <g transform="translate(342, 228)">
+    <rect width="298" height="92" rx="13" fill="#15171D" stroke="#DCA006" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect width="298" height="4" rx="2" fill="#DCA006"/>
+    <text x="16" y="28" class="mono" font-size="11" font-weight="700" fill="#DCA006">SINGLE-TABLE · ON-DEMAND + TTL</text>
+    <text x="16" y="50" class="mono" font-size="13" font-weight="700" fill="#F4F3F4">DynamoDB (cloud-drive-items)</text>
+    <text x="16" y="70" class="sans" font-size="11" fill="#98979A">Items · Quotas · Shares · Subtree Grants</text>
+    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">GSI1/GSI2 · TTL Rate Limit &amp; Step-Up</text>
+  </g>
+
+  <!-- Box 6: Observability -->
+  <g transform="translate(670, 228)">
+    <rect width="254" height="92" rx="13" fill="#15171D" stroke="#A0673E" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect width="254" height="4" rx="2" fill="#A0673E"/>
+    <text x="16" y="28" class="mono" font-size="11" font-weight="700" fill="#E3A876">OBSERVABILITY &amp; ALERTS</text>
+    <text x="16" y="50" class="mono" font-size="13" font-weight="700" fill="#F4F3F4">CloudWatch → SNS (TLS)</text>
+    <text x="16" y="70" class="sans" font-size="11" fill="#98979A">DLQ depth · Lambda errors · DDB throttle</text>
+    <text x="16" y="84" class="sans" font-size="10.5" fill="#8C8B8E">ALB 5xx → Email / HTTPS Webhook</text>
+  </g>
+
+  <!-- Vertical Connectors Row 1 -> Row 2 -->
+  <path d="M 410 190 L 410 208 L 220 208 L 220 223" fill="none" stroke="#E3A876" stroke-width="1.5" marker-end="url(#arrowBronze)"/>
+  <line x1="485" y1="190" x2="485" y2="223" stroke="#DCA006" stroke-width="1.7" marker-end="url(#arrowGold)"/>
+
+  <!-- Row 3: Async Pipelines (No Redis!) -->
+  <rect x="36" y="348" width="888" height="114" rx="14" fill="#13151B" stroke="#262933" stroke-width="1.5"/>
+  <text x="172" y="370" class="mono" font-size="10.5" font-weight="700" fill="#10B981" letter-spacing="1.2">ASYNC EVENT-DRIVEN PIPELINES · $0 IDLE · NO REDIS</text>
+
+  <!-- Pipeline A: Thumbnails -->
+  <g transform="translate(54, 382)">
+    <rect width="178" height="64" rx="10" fill="#15171D" stroke="#10B981" stroke-opacity="0.6"/>
+    <text x="12" y="23" class="mono" font-size="11" font-weight="700" fill="#10B981">SQS Thumbnails</text>
+    <text x="12" y="40" class="sans" font-size="10.5" fill="#C4C2C3">S3 Event (users/ only)</text>
+    <text x="12" y="54" class="mono" font-size="9.5" fill="#8C8B8E">maxReceive: 3 → DLQ</text>
+  </g>
+
+  <line x1="232" y1="414" x2="262" y2="414" stroke="#10B981" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+
+  <g transform="translate(268, 382)">
+    <rect width="206" height="64" rx="10" fill="#15171D" stroke="#38BDF8" stroke-opacity="0.6"/>
+    <text x="12" y="23" class="mono" font-size="11" font-weight="700" fill="#38BDF8">Go Thumbnail Engine</text>
+    <text x="12" y="40" class="sans" font-size="10.5" fill="#C4C2C3">Magic-bytes + 40MP guard</text>
+    <text x="12" y="54" class="mono" font-size="9.5" fill="#8C8B8E">PUT thumbnails/ + DDB READY</text>
+  </g>
+
+  <!-- Pipeline B: Share Emails -->
+  <g transform="translate(504, 382)">
+    <rect width="176" height="64" rx="10" fill="#15171D" stroke="#DCA006" stroke-opacity="0.6"/>
+    <text x="12" y="23" class="mono" font-size="11" font-weight="700" fill="#DCA006">SQS Share Emails</text>
+    <text x="12" y="40" class="sans" font-size="10.5" fill="#C4C2C3">Grant first, notify async</text>
+    <text x="12" y="54" class="mono" font-size="9.5" fill="#8C8B8E">maxReceive: 3 → DLQ</text>
+  </g>
+
+  <line x1="680" y1="414" x2="710" y2="414" stroke="#DCA006" stroke-width="1.6" marker-end="url(#arrowGold)"/>
+
+  <g transform="translate(716, 382)">
+    <rect width="190" height="64" rx="10" fill="#15171D" stroke="#E3A876" stroke-opacity="0.65"/>
+    <text x="12" y="23" class="mono" font-size="11" font-weight="700" fill="#E3A876">Go Email Worker</text>
+    <text x="12" y="40" class="sans" font-size="10.5" fill="#C4C2C3">SES v2 (IAM) / go-mail</text>
+    <text x="12" y="54" class="mono" font-size="9.5" fill="#8C8B8E">In-memory fallback locally</text>
+  </g>
+
+  <!-- Connector S3 -> SQS Thumbnails (right edge subtle line) -->
+  <path d="M 924 148 L 942 148 L 942 336 L 143 336 L 143 376" fill="none" stroke="#10B981" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowGreen)"/>
+  <rect x="752" y="325" width="146" height="15" rx="4" fill="#0F1014"/>
+  <text x="825" y="336" text-anchor="middle" class="mono" font-size="9" fill="#10B981">ObjectCreated (users/)</text>
+
+  <!-- Footer -->
+  <text x="480" y="484" text-anchor="middle" class="sans" font-size="11.5" fill="#8C8B8E">Full AWS CDK stack · LocalStack parity · 11-suite AWS API E2E + Chromium Playwright E2E in GitHub Actions</text>
+</svg>

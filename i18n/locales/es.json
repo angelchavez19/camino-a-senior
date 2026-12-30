@@ -36,6 +36,10 @@
       "software-architectures": {
         "title": "Arquitectura de Software",
         "description": "Estilos arquitectónicos y criterios reales para estructurar sistemas backend y full-stack mantenibles."
+      },
+      "case-studies": {
+        "title": "Casos de Estudio",
+        "description": "Análisis técnicos de proyectos reales: decisiones de arquitectura (ADRs), trade-offs, costos en la nube y lecciones aprendidas."
       }
     },
     "subcategories": {
@@ -44,7 +48,8 @@
       "structural": "Patrones Estructurales",
       "behavioral": "Patrones de Comportamiento",
       "synthesis": "Guía de Decisión",
-      "hexagonal-architecture": "Arquitectura Hexagonal"
+      "hexagonal-architecture": "Arquitectura Hexagonal",
+      "cloud-architecture": "Arquitectura Cloud"
     },
     "difficulty": {
       "beginner": "Principiante",

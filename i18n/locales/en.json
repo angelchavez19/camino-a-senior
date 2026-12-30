@@ -36,6 +36,10 @@
       "software-architectures": {
         "title": "Software Architectures",
         "description": "Architectural styles and trade-offs for structuring maintainable backend and full-stack systems."
+      },
+      "case-studies": {
+        "title": "Case Studies",
+        "description": "Deep dives into real engineering projects: architecture decision records (ADRs), trade-offs, cloud costs, and lessons learned."
       }
     },
     "subcategories": {
@@ -44,7 +48,8 @@
       "structural": "Structural Patterns",
       "behavioral": "Behavioral Patterns",
       "synthesis": "Decision Guide",
-      "hexagonal-architecture": "Hexagonal Architecture"
+      "hexagonal-architecture": "Hexagonal Architecture",
+      "cloud-architecture": "Cloud Architecture"
     },
     "difficulty": {
       "beginner": "Beginner",

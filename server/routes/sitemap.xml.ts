@@ -49,6 +49,7 @@ export default defineEventHandler(async (event) => {
     { basePath: "/articles/design-patterns/creational", priority: "0.8" },
     { basePath: "/articles/design-patterns/structural", priority: "0.8" },
     { basePath: "/articles/design-patterns/behavioral", priority: "0.8" },
+    { basePath: "/articles/case-studies", priority: "0.85" },
   ];
 
   const today = new Date().toISOString().slice(0, 10);
