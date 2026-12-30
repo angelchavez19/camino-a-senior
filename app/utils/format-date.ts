@@ -1,28 +1,46 @@
-import { format, type Locale } from "date-fns";
-import { enUS, es } from "date-fns/locale";
 import type { LocaleT } from "~/types";
 
-interface DateFormatOption {
-  formatString: string;
-  locale: Locale;
-}
+const EN_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
 
-type OptionsMap = Record<LocaleT, DateFormatOption>;
-
-const options: OptionsMap = {
-  en: {
-    formatString: "MMM dd, yyyy",
-    locale: enUS,
-  },
-  es: {
-    formatString: "dd 'de' MMMM, yyyy",
-    locale: es,
-  },
-};
+const ES_MONTHS = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
+] as const;
 
 export const formatDate = (date: Date | string, locale: LocaleT): string => {
-  const option = options[locale];
-  const normalizedDate = typeof date === "string" ? new Date(date) : date;
+  const d = typeof date === "string" ? new Date(date) : date;
+  if (Number.isNaN(d.getTime())) return String(date);
 
-  return format(normalizedDate, option.formatString, { locale: option.locale });
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  const monthIdx = d.getUTCMonth();
+  const year = d.getUTCFullYear();
+
+  if (locale === "es") {
+    return `${day} de ${ES_MONTHS[monthIdx]}, ${year}`;
+  }
+
+  return `${EN_MONTHS[monthIdx]} ${day}, ${year}`;
 };

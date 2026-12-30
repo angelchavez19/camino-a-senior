@@ -68,7 +68,7 @@ const websiteJsonLd = computed(() =>
       url: "https://angelchavez.dev",
       sameAs: [
         "https://github.com/angelchavez19",
-        "https://www.linkedin.com/in/angelchavez19",
+        "https://www.linkedin.com/in/angel-ch%C3%A1vez/",
         "https://x.com/infoangelchavez",
       ],
     },
@@ -79,7 +79,7 @@ useHead(() => ({
   htmlAttrs: { lang: locale.value },
   link: [
     { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-    { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+    { rel: "alternate icon", type: "image/x-icon", href: "/favicon.ico" },
     { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
     { rel: "manifest", href: "/site.webmanifest" },
     { rel: "canonical", href: canonicalUrl.value },

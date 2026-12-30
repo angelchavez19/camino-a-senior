@@ -5,7 +5,7 @@ import type { LocaleT } from "~/types";
 const githubRepository = "https://github.com/angelchavez19/camino-a-senior";
 const portfolioUrl = "https://angelchavez.dev";
 
-const year = new Date().getFullYear();
+const year = new Date().getUTCFullYear();
 
 const { locale, setLocale, t } = useI18n();
 const localePath = useLocalePath();
@@ -98,7 +98,7 @@ defineShortcuts({
 
       <div class="mt-4 pt-4 border-t border-(--ui-border) flex flex-col gap-3">
         <USelect
-          v-model="locale"
+          :model-value="locale"
           :items="locales"
           icon="i-heroicons-language"
           class="w-full"

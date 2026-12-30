@@ -6,10 +6,37 @@ export default defineNuxtConfig({
   modules: [
     "@nuxt/content",
     "@nuxt/eslint",
-    "@nuxt/image",
     "@nuxt/ui",
     "@nuxtjs/i18n",
   ],
+  nitro: {
+    compressPublicAssets: true,
+    prerender: {
+      crawlLinks: true,
+      routes: [
+        "/",
+        "/es",
+        "/articles",
+        "/es/articles",
+        "/categories",
+        "/es/categories",
+        "/reading-lists",
+        "/es/reading-lists",
+        "/sitemap.xml",
+      ],
+    },
+  },
+  routeRules: {
+    "/images/**": {
+      headers: { "cache-control": "public, max-age=31536000, immutable" },
+    },
+    "/og/**": {
+      headers: { "cache-control": "public, max-age=31536000, immutable" },
+    },
+    "/favicon.*": {
+      headers: { "cache-control": "public, max-age=604800" },
+    },
+  },
   content: {
     build: {
       markdown: {

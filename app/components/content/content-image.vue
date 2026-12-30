@@ -59,11 +59,12 @@ onBeforeUnmount(() => {
       class="group relative block w-full overflow-hidden rounded-xl border border-(--ui-border) hover:border-[#DCA006]/60 bg-(--ui-bg-elevated) transition-colors cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DCA006]/70"
       @click="openLightbox"
     >
-      <NuxtImg
+      <img
         :src="props.src"
         :alt="props.alt"
         class="block w-full h-auto max-w-full my-0! transition-transform duration-200 group-hover:scale-[1.01]"
         loading="lazy"
+        decoding="async"
       />
       <span
         aria-hidden="true"
