@@ -71,6 +71,14 @@
       "description": "Aplica los patrones de diseño y límites limpios a sistemas reales en producción."
     }
   },
+  "imageLightbox": {
+    "open": "Ampliar imagen",
+    "expand": "Ampliar",
+    "close": "Cerrar vista ampliada",
+    "zoomIn": "Acercar imagen",
+    "zoomOut": "Alejar imagen",
+    "openOriginal": "Abrir imagen en nueva pestaña"
+  },
   "pages": {
     "index": {
       "hero": {

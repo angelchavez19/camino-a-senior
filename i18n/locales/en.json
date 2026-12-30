@@ -71,6 +71,14 @@
       "description": "Apply design patterns and clean boundaries to real-world backend systems."
     }
   },
+  "imageLightbox": {
+    "open": "Expand image",
+    "expand": "Expand",
+    "close": "Close image viewer",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "openOriginal": "Open original image in new tab"
+  },
   "pages": {
     "index": {
       "hero": {
