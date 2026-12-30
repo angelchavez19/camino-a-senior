@@ -20,7 +20,25 @@ Building a "Google Drive clone" is straightforward if you proxy `multipart/form-
 
 ---
 
-## 1. Direct-to-S3 Uploads: Keeping Raw Bytes Off the API Server
+## 1. Why This Stack (and What I Rejected)
+
+Picking a stack on a real system isn't about chasing hype or using personal favorites — it's about **aligning tools with real constraints** (idle cost, security boundaries, deploy footprint, and maintainability) while owning the trade-offs of each choice.
+
+| Layer | Choice | Alternative Evaluated | Why It Won | Accepted Trade-Off |
+| --- | --- | --- | --- | --- |
+| **Backend + Workers** | **Go (`net/http`)** | Node.js (NestJS) / Python (FastAPI) | Tiny static binary (~10 MB), fast **ARM64 Lambda** cold starts, predictable memory decoding 25 MB images without blocking a single-threaded event loop. | More HTTP boilerplate and fewer built-in abstractions than NestJS or FastAPI. |
+| **AWS Clients** | **Pure-Go SigV4** | `aws-sdk-go-v2` | Only ~20 focused AWS operations are needed; keeps `go.mod` at 1 direct dependency (`go-mail`), instant offline builds, and deterministic HTTP-level unit tests. | On larger teams or broad AWS footprints, `aws-sdk-go-v2` is the pragmatic choice to avoid maintaining wire contracts manually. |
+| **Database** | **DynamoDB On-Demand** | PostgreSQL (RDS / Aurora) | **`$0/mo` idle cost**, HTTPS access with zero TCP connection-pool headaches (ideal for VPC-less Lambdas), and native `TTL` for rate limits and step-up tokens. | Clumsier ad-hoc filtering and full-text search than SQL; viable here because Drive access patterns are tightly bounded. |
+| **Frontend** | **Next.js 16 (App Router)** | Pure SPA (Vite/React) | SSR `proxy.ts` refreshes and rotates **`HttpOnly`** cookies server-to-server — keeping JWTs out of `localStorage` and preventing reload logout flashes. | Extra SSR hydration and cookie-forwarding complexity compared to a plain SPA. |
+| **IaC** | **AWS CDK (TypeScript)** | Terraform / Raw CloudFormation | Static typing, high-level IAM grants (`grantReadWrite`), **Jest unit tests** asserting infrastructure invariants, and synthesis guardrails in the same monorepo. | AWS lock-in (for multi-cloud requirements, Terraform/OpenTofu is the clear standard). |
+
+::callout{color="info" icon="i-lucide-scale"}
+**Pragmatism over dogma:** avoiding dependencies out of pride is just as flawed as installing 40 packages blindly. CloudDrive signs AWS SigV4 with Go's stdlib because the surface area is small and stable, yet **explicitly adopts `wneessen/go-mail`** for SMTP because hand-rolling `STARTTLS`, implicit TLS, UTF-8 headers, and MIME boundaries over `net/smtp` adds real fragility with zero upside.
+::
+
+---
+
+## 2. Direct-to-S3 Uploads: Keeping Raw Bytes Off the API Server
 
 The classic bottleneck in cloud storage apps is proxying file uploads through the backend (`Browser → API → S3`). Twenty concurrent 500 MB uploads will saturate server RAM, network throughput, and open connections just shuffling bytes around.
 
@@ -37,7 +55,7 @@ One subtle concurrency edge case surfaced during testing: because `S3 ObjectCrea
 
 ---
 
-## 2. DynamoDB Single-Table + TTL: Metadata, Grants, and Stateless Auth Without Redis
+## 3. DynamoDB Single-Table + TTL: Metadata, Grants, and Stateless Auth Without Redis
 
 It is tempting to add a new managed service for every concern (PostgreSQL for metadata, Redis for rate limits, another store for grants). To keep the data layer at **`$0` idle cost** and minimize operational surface area, CloudDrive stores everything in a single On-Demand **Amazon DynamoDB** table (`cloud-drive-items`) with **`timeToLiveAttribute: "ttl"`** and two GSIs (`GSI1` and `GSI2`):
 
@@ -59,7 +77,7 @@ Moving both into the same DynamoDB table with `ttl` made every backend replica *
 
 ---
 
-## 3. Hybrid Authentication Without Account Pre-Hijacking
+## 4. Hybrid Authentication Without Account Pre-Hijacking
 
 Supporting both **Google OAuth2** (`Authorization Code + PKCE S256`) and **email/password** on **Amazon Cognito** introduces a well-known attack class: an attacker registers an unconfirmed native account with a victim's email before they sign in via Google, or attempts to attach a password to an existing OAuth account.
 
@@ -72,7 +90,7 @@ Sessions use **`HttpOnly`** cookies verified against **JWKS**, and Next.js 16 `p
 
 ---
 
-## 4. Redis-Free Async Pipelines (`S3 → SQS + DLQ → Go Worker`)
+## 5. Redis-Free Async Pipelines (`S3 → SQS + DLQ → Go Worker`)
 
 In Grid View, rendering 30 raw smartphone photos (`4000×3000` px, 5–10 MB each) forces the browser to download hundreds of megabytes and decode ~360 megapixels into RAM/GPU. Resized `400×400` JPEG thumbnails (~15 KB) are 100×–500× smaller.
 
@@ -99,7 +117,7 @@ The exact same **`SQS + DLQ + CloudWatch Alarm`** pattern powers optional share 
 
 ---
 
-## 5. Subtree Folder Sharing, Native S3 Versioning, and Pure-Go SigV4
+## 6. Subtree Folder Sharing, Native S3 Versioning, and Pure-Go SigV4
 
 Three additional design choices round out the architecture:
 
@@ -110,7 +128,7 @@ Three additional design choices round out the architecture:
 
 ---
 
-## 6. Cost-Tiered AWS CDK Profiles, LocalStack CI, and Next Horizons
+## 7. Cost-Tiered AWS CDK Profiles, LocalStack CI, and Next Horizons
 
 The entire AWS stack lives in **AWS CDK** (`aws/cloud-drive/lib/cloud-drive-stack.ts`) with production guardrails: `RETAIN_DATA=true` to switch S3/DynamoDB/Cognito to `RETAIN` with Point-in-Time Recovery, DNS-validated ACM certificates, Google OAuth2 secrets resolved dynamically from **AWS Secrets Manager** (`GOOGLE_CLIENT_SECRET_NAME`, with a hard synth and preflight guardrail rejecting plaintext secrets whenever `RETAIN_DATA=true`), CloudWatch alarms (DLQ depth, `PreSignUp` & Thumbnail Lambda errors, DynamoDB throttles, ALB 5xx) wired to a TLS-enforced **SNS topic**, and `pnpm cdk:preflight` before deploys.
 
