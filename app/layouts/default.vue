@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SelectItem } from "@nuxt/ui";
+import type { DropdownMenuItem } from "@nuxt/ui";
 import type { LocaleT } from "~/types";
 
 const githubRepository = "https://github.com/angelchavez19/camino-a-senior";
@@ -10,10 +10,24 @@ const year = new Date().getUTCFullYear();
 const { locale, setLocale, t } = useI18n();
 const localePath = useLocalePath();
 
-const locales: SelectItem[] = [
-  { label: "English", value: "en" },
-  { label: "Español", value: "es" },
+const localeOptions: Array<{ label: string; shortLabel: string; value: LocaleT }> = [
+  { label: "English", shortLabel: "EN", value: "en" },
+  { label: "Español", shortLabel: "ES", value: "es" },
 ];
+
+const currentLocaleLabel = computed(
+  () => localeOptions.find((l) => l.value === locale.value)?.label ?? "English"
+);
+
+const localeMenuItems = computed<DropdownMenuItem[]>(() =>
+  localeOptions.map((opt) => ({
+    label: opt.label,
+    icon: locale.value === opt.value ? "i-lucide-check" : undefined,
+    onSelect: () => {
+      setLocale(opt.value);
+    },
+  }))
+);
 
 const items = computed(() => {
   void locale.value;
@@ -58,13 +72,21 @@ defineShortcuts({
     <UNavigationMenu :items="items" />
 
     <template #right>
-      <USelect
-        :model-value="locale"
-        :items="locales"
-        icon="i-heroicons-language"
-        class="hidden sm:flex"
-        @update:model-value="setLocale($event as LocaleT)"
-      />
+      <UDropdownMenu
+        :modal="false"
+        :items="localeMenuItems"
+        :content="{ align: 'end' }"
+      >
+        <UButton
+          color="neutral"
+          variant="outline"
+          size="sm"
+          icon="i-heroicons-language"
+          trailing-icon="i-lucide-chevron-down"
+          :label="currentLocaleLabel"
+          class="hidden sm:inline-flex cursor-pointer"
+        />
+      </UDropdownMenu>
 
       <UColorModeButton />
 
@@ -97,13 +119,19 @@ defineShortcuts({
       <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
 
       <div class="mt-4 pt-4 border-t border-(--ui-border) flex flex-col gap-3">
-        <USelect
-          :model-value="locale"
-          :items="locales"
-          icon="i-heroicons-language"
-          class="w-full"
-          @update:model-value="setLocale(($event as 'en' | 'es') || 'en')"
-        />
+        <div class="grid grid-cols-2 gap-2">
+          <UButton
+            v-for="opt in localeOptions"
+            :key="opt.value"
+            :color="locale === opt.value ? 'primary' : 'neutral'"
+            :variant="locale === opt.value ? 'subtle' : 'outline'"
+            icon="i-heroicons-language"
+            class="justify-center font-mono text-xs cursor-pointer"
+            @click="setLocale(opt.value)"
+          >
+            {{ opt.label }}
+          </UButton>
+        </div>
 
         <div class="grid grid-cols-2 gap-2">
           <UButton

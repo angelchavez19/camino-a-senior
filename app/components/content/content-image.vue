@@ -36,17 +36,17 @@ const onKeydown = (event: KeyboardEvent) => {
 watch(isOpen, (open) => {
   if (!import.meta.client) return;
   if (open) {
-    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKeydown);
   } else {
-    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
     window.removeEventListener("keydown", onKeydown);
   }
 });
 
 onBeforeUnmount(() => {
   if (!import.meta.client) return;
-  document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
   window.removeEventListener("keydown", onKeydown);
 });
 </script>
