@@ -10,7 +10,8 @@ export const resolveOgImageUrl = (image?: string): string => {
 
   if (
     (image.startsWith("/images/design-patterns/") ||
-      image.startsWith("/images/case-studies/")) &&
+      image.startsWith("/images/case-studies/") ||
+      image.startsWith("/images/software-architectures/")) &&
     image.endsWith(".svg")
   ) {
     const pngRel = image.slice("/images/".length).replace(/\.svg$/, ".png");
