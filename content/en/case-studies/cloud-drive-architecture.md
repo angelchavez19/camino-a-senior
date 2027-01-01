@@ -47,11 +47,14 @@ In CloudDrive, the Go API **only handles metadata and SigV4 signing**:
 - **Files `< 20 MB`:** the browser requests a 5-minute presigned `PUT` URL and uploads straight to a private **Amazon S3** bucket (`BLOCK_ALL`, `S3_MANAGED` encryption, `enforceSSL: true`), isolated under `users/<userSub>/<itemId>/<sanitizedFilename>`.
 - **Large files (up to `2 GB`):** the client switches to **S3 Multipart Upload** (`8 MB` parts, up to 3 concurrent parts, per-part retries, and `AbortMultipartUpload` cancellation). An S3 lifecycle rule automatically aborts incomplete multipart uploads after 24 hours so orphaned parts never accumulate storage costs.
 
-### Never Trust Client-Reported File Sizes
+### Never Trust Client-Reported File Sizes (or Non-Atomic Quota Reads)
 
 On upload completion, a malicious client could claim it uploaded `1 KB` while actually pushing `1.5 GB` to bypass quota limits. Before activating any file or updating storage usage, the backend executes an **authoritative S3 `HeadObject` call** to verify the real stored byte size.
 
-One subtle concurrency edge case surfaced during testing: because `S3 ObjectCreated` triggers thumbnail generation asynchronously, the thumbnail worker can finish *before* the browser hits the upload-confirmation endpoint. To prevent race conditions, `ActivateUpload` performs a targeted atomic `UpdateItem` on `status`, `size`, and index keys without clobbering `thumbnailKey` or `thumbnailStatus`.
+However, `HeadObject` alone does not prevent concurrency races: two simultaneous uploads could validate against the same remaining balance (TOCTOU), or duplicate completion requests for the same file could double-bill quota. CloudDrive closes both gaps inside the same DynamoDB single table:
+
+- `ActivatePendingUpload` transitions `PENDING → ACTIVE` via a conditional `UpdateItem` (`attribute_exists(PK) AND #status = :pending`), guaranteeing idempotent single-activation while leaving `thumbnailKey` and `thumbnailStatus` untouched if the async thumbnail worker finished first.
+- `ConsumeQuota` enforces the limit atomically via `UpdateItem` (`ADD usedBytes :deltaBytes, fileCount :deltaFiles` conditioned on `attribute_not_exists(usedBytes) OR usedBytes <= :maxAllowed`); if the condition fails, the S3 object and DynamoDB item are cleaned up and the API returns `413`. Permanent deletes similarly use atomic `ADD` decrements (`ReleaseQuota`, with conditional zero-clamping fallback) so they never clobber concurrent uploads.
 
 ---
 
@@ -72,8 +75,10 @@ Early on, OAuth password-setup tokens and authentication rate limits lived in Go
 
 Moving both into the same DynamoDB table with `ttl` made every backend replica **100% stateless**:
 
-- **Step-up tokens:** raw tokens are hashed with **SHA-256** before storage so read access to DynamoDB cannot hijack active tokens. Consumption uses a conditional `DeleteItem` (`attribute_exists(PK) AND expiresAt >= :now AND #sub = :sub AND email = :email`), enforcing strict single-use semantics even under concurrent requests across replicas.
+- **Step-up tokens:** raw tokens are hashed with **SHA-256** before storage so read access to DynamoDB cannot hijack active tokens. Consumption uses a conditional `DeleteItem` (`attribute_exists(PK) AND expiresAt >= :now AND #sub = :sub AND email = :email`), enforcing exact expiry and strict single-use semantics even under concurrent requests across replicas.
 - **Rate limiter:** uses a fixed-window atomic conditional `UpdateItem` (`attribute_not_exists(#count) OR #count < :limit`) and gracefully falls back to a local in-memory limiter if DynamoDB is transiently unreachable (*fail-safe*).
+
+In both cases, DynamoDB's `ttl` attribute acts **strictly as asynchronous garbage collection** (never as an authoritative clock): real expiration is always enforced by the conditional check (`expiresAt >= :now`) and per-window sort keys (`W#<windowBucket>`), verified under concurrent expiration tests before TTL cleanup runs.
 
 ---
 

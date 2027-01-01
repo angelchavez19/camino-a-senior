@@ -47,11 +47,14 @@ En CloudDrive, el backend en Go **solo firma URLs con SigV4 y valida metadatos**
 - **Archivos `< 20 MB`:** el navegador solicita una URL prefirmada (`PUT`) con expiración de 5 minutos y sube directo al bucket privado de **Amazon S3** (`BLOCK_ALL`, cifrado `S3_MANAGED`, `enforceSSL: true`), aislado bajo `users/<userSub>/<itemId>/<sanitizedFilename>`.
 - **Archivos grandes (hasta `2 GB`):** se utiliza **S3 Multipart Upload** en bloques de `8 MB`, hasta 3 partes concurrentes, reintentos por parte y cancelación limpia con `AbortMultipartUpload`. Además, S3 tiene una regla de lifecycle que aborta subidas incompletas automáticamente a las 24 horas para evitar pagar por fragmentos huérfanos.
 
-### Nunca confiar en el tamaño que reporta el cliente
+### Nunca confiar en el tamaño que reporta el cliente (ni en lecturas no atómicas de cuota)
 
-Al confirmar una subida, el cliente podría enviar un JSON diciendo que subió `1 KB` cuando en realidad subió `1.5 GB` para burlar su cuota. Por eso, antes de marcar el archivo como `ACTIVE` o sumar bytes a la cuota del usuario, el backend ejecuta un **`HeadObject` autoritativo contra S3** para leer el tamaño real almacenado.
+Al confirmar una subida, el cliente podría enviar un JSON diciendo que subió `1 KB` cuando en realidad subió `1.5 GB` para burlar su cuota. Por eso, antes de activar el archivo o sumar bytes, el backend ejecuta un **`HeadObject` autoritativo contra S3** para leer el tamaño real almacenado.
 
-Un detalle sutil que apareció en pruebas de concurrencia: como el evento `S3 ObjectCreated` dispara el pipeline de miniaturas en paralelo, el worker de thumbnails puede terminar *antes* de que el cliente llame al endpoint de confirmación. Por eso `ActivateUpload` hace un `UpdateItem` atómico sobre `status`, `size` e índices sin sobrescribir `thumbnailKey` ni `thumbnailStatus`.
+Sin embargo, `HeadObject` por sí solo no protege contra concurrencia: dos subidas simultáneas podrían leer el mismo saldo y sobrepasar el límite (*TOCTOU*), o dos llamadas concurrentes al endpoint de confirmación del mismo archivo podrían cobrar la cuota dos veces. Para cerrar ambos huecos sin salir de la tabla única de DynamoDB:
+
+- `ActivatePendingUpload` hace la transición `PENDING → ACTIVE` con `UpdateItem` condicional (`attribute_exists(PK) AND #status = :pending`), garantizando idempotencia y preservando los campos `thumbnailKey`/`thumbnailStatus` si el worker de miniaturas terminó antes.
+- `ConsumeQuota` aplica un `UpdateItem` atómico (`ADD usedBytes :deltaBytes, fileCount :deltaFiles`) con `ConditionExpression: attribute_not_exists(usedBytes) OR usedBytes <= :maxAllowed`; si falla la condición, se borran el objeto en S3 y el ítem en DynamoDB y se devuelve `413`. Al eliminar archivos permanentemente, `ReleaseQuota` también usa `ADD` atómico (con *clamp* condicional a cero) para nunca pisar subidas concurrentes.
 
 ---
 
@@ -72,8 +75,10 @@ Al inicio, los tokens temporales de cambio de contraseña y el rate limiter viv�
 
 Mover ambos a la misma tabla DynamoDB con `ttl` dejó el backend **100% stateless**:
 
-- **Step-up tokens:** se almacena el **SHA-256** del token (si alguien leyera la tabla no podría reutilizarlo) y el consumo ejecuta un `DeleteItem` condicional (`attribute_exists(PK) AND expiresAt >= :now AND #sub = :sub AND email = :email`), garantizando uso único incluso bajo *race conditions* entre réplicas.
+- **Step-up tokens:** se almacena el **SHA-256** del token (si alguien leyera la tabla no podría reutilizarlo) y el consumo ejecuta un `DeleteItem` condicional (`attribute_exists(PK) AND expiresAt >= :now AND #sub = :sub AND email = :email`), garantizando uso único y expiración exacta incluso bajo *race conditions* entre réplicas.
 - **Rate limiter:** usa ventana fija con `UpdateItem` condicional (`attribute_not_exists(#count) OR #count < :limit`), y si DynamoDB sufriera una indisponibilidad transitoria cae con gracia a un limitador local en memoria (*fail-safe*).
+
+En ambos casos, el atributo `ttl` de DynamoDB se usa **solo como garbage collection** (su borrado en segundo plano es eventual, nunca un reloj exacto): la validez real siempre la imponen el `ConditionExpression` (`expiresAt >= :now`) y las claves particionadas por ventana (`W#<windowBucket>`), cubiertos con tests de expiración y contención concurrente.
 
 ---
 
